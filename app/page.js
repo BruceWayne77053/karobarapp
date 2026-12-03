@@ -70,6 +70,7 @@
 // }
 
 
+
 import MainHeading from './components/MainHeading';
 import Mybox from './components/Mybox';
 
@@ -82,7 +83,6 @@ export default function Home() {
 
   return (
     <>
-    {process.env.MONGODB_URI}
       <h1 className="text-3xl text-green-500">Karobar App</h1>
       <p>
         lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
@@ -93,7 +93,7 @@ export default function Home() {
         occaecat cupidatat non proident, sunt in culpa qui officia deserunt
         mollit anim id est laborum.
       </p>
-      <br/>
+      <br />
       <table className="border-2 border-white">
         <thead>
           <tr>
