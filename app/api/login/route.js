@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 const users = [
@@ -57,6 +58,14 @@ export async function POST(request) {
         }
 
         const { password: _pwd, ...safeUser } = user;
+
+        const cookieStore = await cookies();
+        cookieStore.set("token", "dummy-session-token", {
+            httpOnly: true,
+            path: "/",
+            maxAge: 60 * 60 * 24,
+            sameSite: "lax",
+        });
 
         return NextResponse.json({
             success: true,

@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
+    const router = useRouter();
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -24,6 +26,7 @@ export default function LoginPage() {
 
             if (data.success) {
                 setMessage("Login successful! Welcome " + data.user.username);
+                router.push("/dashboard");
             } else {
                 setMessage(data.message);
             }

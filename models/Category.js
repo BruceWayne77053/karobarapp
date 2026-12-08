@@ -2,27 +2,26 @@ import mongoose from "mongoose";
 
 
 const CategorySchema = new mongoose.Schema({
-    id:{type: String,
-    required: [true,"Category ID Is Required"],
-    unique: true,
-    trim: true
+    id:{
+        type: String,
+        required: [true,"Category ID is required"],
+        unique: true,
+        trim: true
     },
     name:{
         type: String,
-        required: [true,"Category Name Is Required"],
+        required: [true,"Category Name is required"],
         trim: true
     },
-    status:{
-        type: String,
-        enum: ["active","inactive"],
-        default: "active"
+    status: {
+      type: String,
+      enum: ["active", "inactive"], // Only allows these two values
+      default: "active",
     },
-},
-{
-    timestamps: true
-}
+    },
+    {
+        timestamps: true,
+    }
 )
 
-export default mongoose.models.Category ||  mongoose.model("Category",CategorySchema)
-
-
+export default mongoose.models.Category || mongoose.model("Category", CategorySchema)
