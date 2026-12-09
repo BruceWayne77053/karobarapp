@@ -83,19 +83,10 @@ export default function AddProductPage() {
 
       const data = await res.json();
 
-       if (data.success) {
-         Swal.fire("Success", "Product added successfully", "success");
-         setForm({
-           sku: "",
-           name: "",
-           price: "",
-           details: "",
-           cid: "",
-           status: "active",
-           images: [""],
-         });
-         router.push("/dashboard/products");
-       } else {
+      if (data.success) {
+        Swal.fire("Success", "Product added successfully", "success");
+        router.push("/dashboard/products");
+      } else {
         Swal.fire("Error", data.error || "Failed to add product", "error");
       }
     } catch (err) {
@@ -127,7 +118,7 @@ export default function AddProductPage() {
               </label>
               <input
                 type="text"
-                className="w-full border border-zinc-300 rounded px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-black"
+                className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
                 value={form.sku}
                 onChange={(e) => setField("sku", e.target.value)}
                 placeholder="e.g. PROD-001"
@@ -140,7 +131,7 @@ export default function AddProductPage() {
               </label>
               <input
                 type="text"
-                className="w-full border border-zinc-300 rounded px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-black"
+                className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
                 value={form.name}
                 onChange={(e) => setField("name", e.target.value)}
                 placeholder="Product name"
@@ -157,7 +148,7 @@ export default function AddProductPage() {
               type="number"
               min="0"
               step="0.01"
-              className="w-full border border-zinc-300 rounded px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-black"
+              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
               value={form.price}
               onChange={(e) => setField("price", e.target.value)}
               placeholder="0.00"
@@ -170,7 +161,7 @@ export default function AddProductPage() {
               Details
             </label>
             <textarea
-              className="w-full border border-zinc-300 rounded px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-black"
+              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
               value={form.details}
               onChange={(e) => setField("details", e.target.value)}
               placeholder="Product description"
@@ -183,7 +174,7 @@ export default function AddProductPage() {
               Category
             </label>
             <select
-              className="w-full border border-zinc-300 rounded px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-black"
+              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
               value={form.cid}
               onChange={(e) => setField("cid", e.target.value)}
               required
@@ -202,7 +193,7 @@ export default function AddProductPage() {
               Status
             </label>
             <select
-              className="w-full border border-zinc-300 rounded px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-black"
+              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
               value={form.status}
               onChange={(e) => setField("status", e.target.value)}
             >
@@ -223,7 +214,7 @@ export default function AddProductPage() {
                 <div key={index} className="flex items-center gap-2">
                   <input
                     type="text"
-                    className="flex-1 border border-zinc-300 rounded px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-black"
+                    className="flex-1 border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
                     value={url}
                     onChange={(e) => handleImageChange(index, e)}
                     placeholder="https://example.com/image.jpg"

@@ -158,7 +158,7 @@ export default function CategoriesPage() {
             </label>
             <input
               type="text"
-              className="w-full border border-zinc-300 rounded px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-black"
+              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
               value={id}
               onChange={(e) => setId(e.target.value)}
               placeholder="Enter category ID"
@@ -171,7 +171,7 @@ export default function CategoriesPage() {
             </label>
             <input
               type="text"
-              className="w-full border border-zinc-300 rounded px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-black"
+              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Enter category name"
@@ -183,7 +183,7 @@ export default function CategoriesPage() {
               Status
             </label>
             <select
-              className="w-full border border-zinc-300 rounded px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-black"
+              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
               value={status}
               onChange={(e) => setStatus(e.target.value)}
             >
@@ -225,14 +225,14 @@ export default function CategoriesPage() {
                       <td className="p-3">
                         <input
                           type="text"
-                          className="w-full border border-zinc-300 rounded px-2 py-1 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-black"
+                          className="w-full border border-zinc-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-black"
                           value={editName}
                           onChange={(e) => setEditName(e.target.value)}
                         />
                       </td>
                       <td className="p-3">
                         <select
-                          className="border border-zinc-300 rounded px-2 py-1 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-black"
+                          className="border border-zinc-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-black"
                           value={editStatus}
                           onChange={(e) => setEditStatus(e.target.value)}
                         >

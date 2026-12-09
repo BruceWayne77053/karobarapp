@@ -5,7 +5,7 @@ export default function DashboardLayout({ children }) {
     <div className="min-h-screen bg-zinc-100">
       <nav className="bg-black p-4 flex items-center justify-between">
         <Link href="/dashboard" className="text-white font-bold text-xl">
-          Karobar Management
+          Dukan Management
         </Link>
         <form action="/api/logout" method="POST" className="flex items-center">
           <button className="text-zinc-300 hover:text-white underline">
@@ -39,6 +39,18 @@ export default function DashboardLayout({ children }) {
               className="block p-2 rounded hover:bg-zinc-300 text-zinc-800"
             >
               Categories
+            </Link>
+            <Link
+              href="/dashboard/suppliers"
+              className="block p-2 rounded hover:bg-zinc-300 text-zinc-800"
+            >
+              Suppliers
+            </Link>
+            <Link
+              href="/dashboard/customers"
+              className="block p-2 rounded hover:bg-zinc-300 text-zinc-800"
+            >
+              Customers
             </Link>
           </nav>
         </aside>
