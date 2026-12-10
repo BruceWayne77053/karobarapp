@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import ImageUploader from "../../ImageUploader";
 
 export default function EditProductClient({ id }) {
   const router = useRouter();
@@ -17,7 +18,7 @@ export default function EditProductClient({ id }) {
     details: "",
     cid: "",
     status: "active",
-    images: [""],
+    images: [],
   });
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -56,7 +57,7 @@ export default function EditProductClient({ id }) {
             status: p.status || "active",
             images: Array.isArray(p.images) && p.images.length > 0
               ? [...p.images]
-            : [""],
+              : [],
           });
         }
       }
@@ -69,22 +70,18 @@ export default function EditProductClient({ id }) {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
 
-  function handleImageChange(index, e) {
-    const images = [...form.images];
-    images[index] = e.target.value;
-    setForm({ ...form, images });
-  }
-
-  function addImage() {
-    setForm({ ...form, images: [...form.images, ""] });
+  function addImage(url) {
+    setForm((prev) => {
+      if (prev.images.includes(url)) return prev;
+      return { ...prev, images: [...prev.images, url] };
+    });
   }
 
   function removeImage(index) {
-    if (form.images.length <= 1) return;
-    setForm({
-      ...form,
-      images: form.images.filter((_, i) => i !== index),
-    });
+    setForm((prev) => ({
+      ...prev,
+      images: prev.images.filter((_, i) => i !== index),
+    }));
   }
 
   async function handleSubmit(e) {
@@ -278,43 +275,11 @@ export default function EditProductClient({ id }) {
             </select>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-zinc-700 mb-1">
-              Image URLs
-            </label>
-            <p className="text-xs text-zinc-500 mb-2">
-              Add one image URL per field. Add multiple fields for multiple images.
-            </p>
-            <div className="space-y-2">
-              {form.images.map((url, index) => (
-                <div key={index} className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    className="flex-1 border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
-                    value={url}
-                    onChange={(e) => handleImageChange(index, e)}
-                    placeholder="https://example.com/image.jpg"
-                  />
-                  {form.images.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => removeImage(index)}
-                      className="text-zinc-500 hover:text-red-600"
-                    >
-                      Remove
-                    </button>
-                  )}
-                </div>
-              ))}
-              <button
-                type="button"
-                onClick={addImage}
-                className="text-sm text-zinc-600 hover:text-zinc-800 underline flex items-center gap-1"
-              >
-                + Add another image
-              </button>
-            </div>
-          </div>
+          <ImageUploader
+            images={form.images}
+            onAdd={addImage}
+            onRemove={removeImage}
+          />
 
           <div className="pt-4 flex gap-3">
             <button
