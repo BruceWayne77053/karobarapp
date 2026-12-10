@@ -33,6 +33,11 @@ const ProductSchema = new mongoose.Schema({
       enum: ["active", "inactive"], // Only allows these two values
       default: "active",
     },
+    availableQty: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
     },
     {
         timestamps: true,

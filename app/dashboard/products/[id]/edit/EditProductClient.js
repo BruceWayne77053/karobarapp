@@ -24,47 +24,62 @@ export default function EditProductClient({ id }) {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    fetchCategories();
-    fetchProduct();
-  }, [id]);
+    if (!id) return undefined;
 
-  async function fetchCategories() {
-    try {
-      const res = await fetch("/api/categories", { cache: "no-store" });
-      const data = await res.json();
-      if (data.success) {
-        setCategories(data.data);
-      }
-    } catch (err) {
-      // non-fatal
+    let ignore = false;
+
+    async function loadData() {
+      const [categoriesRes, productsRes] = await Promise.all([
+        fetch("/api/categories", { cache: "no-store" }),
+        fetch("/api/products", { cache: "no-store" }),
+      ]);
+
+      const categoriesData = await categoriesRes.json();
+      const productsData = await productsRes.json();
+
+      return { categoriesData, productsData };
     }
-  }
 
-  async function fetchProduct() {
-    try {
-      const res = await fetch("/api/products", { cache: "no-store" });
-      const data = await res.json();
-      if (data.success) {
-        const p = data.data.find((x) => x._id === id) || null;
-        setProduct(p);
-        if (p) {
+    loadData()
+      .then(({ categoriesData, productsData }) => {
+        if (ignore) return;
+
+        if (categoriesData.success) {
+          setCategories(categoriesData.data);
+        }
+
+        if (!productsData.success) {
+          throw new Error(productsData.error || "Failed to load product");
+        }
+
+        const found = productsData.data.find((x) => x._id === id) || null;
+        setProduct(found);
+
+        if (found) {
           setForm({
-            sku: p.sku || "",
-            name: p.name || "",
-            price: p.price || "",
-            details: p.details || "",
-            cid: p.cid || "",
-            status: p.status || "active",
-            images: Array.isArray(p.images) && p.images.length > 0
-              ? [...p.images]
-              : [],
+            sku: found.sku || "",
+            name: found.name || "",
+            price: found.price || "",
+            details: found.details || "",
+            cid: found.cid || "",
+            status: found.status || "active",
+            images:
+              Array.isArray(found.images) && found.images.length > 0
+                ? [...found.images]
+                : [],
           });
         }
-      }
-    } catch (err) {
-      Swal.fire("Error", err.message || "Failed to load product", "error");
-    }
-  }
+      })
+      .catch((err) => {
+        if (!ignore) {
+          Swal.fire("Error", err.message || "Failed to load product", "error");
+        }
+      });
+
+    return () => {
+      ignore = true;
+    };
+  }, [id]);
 
   function setField(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -169,29 +184,36 @@ export default function EditProductClient({ id }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="space-y-2">
         <Link
           href="/dashboard/products"
-          className="text-zinc-600 hover:text-zinc-800 text-sm font-medium"
+          className="inline-flex items-center gap-1 text-sm font-medium text-zinc-500 transition hover:text-zinc-900"
         >
           ← Back to Products
         </Link>
-        <h1 className="text-2xl font-bold text-zinc-900">Edit Product</h1>
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
+            Edit Product
+          </h1>
+          <p className="mt-1 text-sm text-zinc-500">
+            Update details, pricing and images for this product.
+          </p>
+        </div>
       </div>
 
-      <div className="bg-white p-6 rounded-lg shadow border border-zinc-200 max-w-2xl">
+      <div className="card max-w-2xl">
         <h2 className="text-lg font-semibold mb-6 text-zinc-900">
           Edit {product.name}
         </h2>
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label className="block text-sm font-medium text-zinc-700 mb-1">
+              <label className="mb-1.5 block text-sm font-medium text-zinc-700">
                 SKU
               </label>
               <input
                 type="text"
-                className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+                className="input-modern"
                 value={form.sku}
                 onChange={(e) => setField("sku", e.target.value)}
                 placeholder="e.g. PROD-001"
@@ -199,12 +221,12 @@ export default function EditProductClient({ id }) {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-zinc-700 mb-1">
+              <label className="mb-1.5 block text-sm font-medium text-zinc-700">
                 Name
               </label>
               <input
                 type="text"
-                className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+                className="input-modern"
                 value={form.name}
                 onChange={(e) => setField("name", e.target.value)}
                 placeholder="Product name"
@@ -214,14 +236,14 @@ export default function EditProductClient({ id }) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700 mb-1">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
               Price
             </label>
             <input
               type="number"
               min="0"
               step="0.01"
-              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+              className="input-modern"
               value={form.price}
               onChange={(e) => setField("price", e.target.value)}
               placeholder="0.00"
@@ -230,11 +252,11 @@ export default function EditProductClient({ id }) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700 mb-1">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
               Details
             </label>
             <textarea
-              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+              className="input-modern"
               value={form.details}
               onChange={(e) => setField("details", e.target.value)}
               placeholder="Product description"
@@ -243,11 +265,11 @@ export default function EditProductClient({ id }) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700 mb-1">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
               Category
             </label>
             <select
-              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+              className="input-modern"
               value={form.cid}
               onChange={(e) => setField("cid", e.target.value)}
               required
@@ -262,11 +284,11 @@ export default function EditProductClient({ id }) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700 mb-1">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
               Status
             </label>
             <select
-              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+              className="input-modern"
               value={form.status}
               onChange={(e) => setField("status", e.target.value)}
             >
@@ -285,7 +307,7 @@ export default function EditProductClient({ id }) {
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 bg-black text-white py-2 rounded hover:bg-zinc-800 transition font-medium disabled:opacity-50"
+              className="btn-primary flex-1"
             >
               {saving ? "Saving..." : "Update Product"}
             </button>
@@ -293,7 +315,7 @@ export default function EditProductClient({ id }) {
               type="button"
               onClick={handleDelete}
               disabled={deleting}
-              className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition font-medium disabled:opacity-50"
+              className="btn-danger"
             >
               {deleting ? "Deleting..." : "Delete"}
             </button>

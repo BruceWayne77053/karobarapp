@@ -155,20 +155,20 @@ export default function CustomersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-zinc-900">Customers</h1>
-        <p className="text-zinc-600">Manage your shop customers.</p>
+        <h1 className="text-2xl font-bold tracking-tight text-zinc-900">Customers</h1>
+        <p className="mt-1 text-sm text-zinc-500">Manage your shop customers.</p>
       </div>
 
-      <div className="bg-white p-6 rounded-lg shadow border border-zinc-200">
-        <h2 className="text-lg font-semibold mb-4 text-zinc-900">Add Customer</h2>
+      <div className="card">
+        <h2 className="text-base font-semibold mb-4 text-zinc-900">Add Customer</h2>
         <form onSubmit={handleSubmit} className="space-y-4 max-w-md">
           <div>
-            <label className="block text-sm font-medium text-zinc-700 mb-1">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
               Customer Name
             </label>
             <input
               type="text"
-              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+              className="input-modern"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Enter customer name"
@@ -176,12 +176,12 @@ export default function CustomersPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-zinc-700 mb-1">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
               Phone Number
             </label>
             <input
               type="text"
-              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+              className="input-modern"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Enter phone number"
@@ -189,13 +189,13 @@ export default function CustomersPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-zinc-700 mb-1">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
               Initial Balance
             </label>
             <input
               type="number"
               step="0.01"
-              className="w-full border border-zinc-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+              className="input-modern"
               value={initialBalance}
               onChange={(e) => setInitialBalance(e.target.value)}
               placeholder="0"
@@ -204,15 +204,15 @@ export default function CustomersPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-black text-white py-2 rounded hover:bg-zinc-800 transition font-medium disabled:opacity-50"
+            className="btn-primary w-full"
           >
             {loading ? "Adding..." : "Add Customer"}
           </button>
         </form>
       </div>
 
-      <div className="bg-white p-6 rounded-lg shadow border border-zinc-200">
-        <h2 className="text-lg font-semibold mb-4 text-zinc-900">Customer List</h2>
+      <div className="card">
+        <h2 className="text-base font-semibold mb-4 text-zinc-900">Customer List</h2>
         {customers.length === 0 ? (
           <p className="text-zinc-500">No customers found.</p>
         ) : (
@@ -237,7 +237,7 @@ export default function CustomersPage() {
                       <td className="p-3">
                         <input
                           type="text"
-                          className="w-full border border-zinc-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-black"
+                          className="input-modern input-sm"
                           value={editName}
                           onChange={(e) => setEditName(e.target.value)}
                         />
@@ -245,7 +245,7 @@ export default function CustomersPage() {
                       <td className="p-3">
                         <input
                           type="text"
-                          className="w-full border border-zinc-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-black"
+                          className="input-modern input-sm"
                           value={editPhone}
                           onChange={(e) => setEditPhone(e.target.value)}
                         />
@@ -254,14 +254,14 @@ export default function CustomersPage() {
                         <input
                           type="number"
                           step="0.01"
-                          className="w-full border border-zinc-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-black"
+                          className="input-modern input-sm"
                           value={editBalance}
                           onChange={(e) => setEditBalance(e.target.value)}
                         />
                       </td>
                       <td className="p-3">
                         <select
-                          className="border border-zinc-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-black"
+                          className="input-modern input-sm"
                           value={editStatus}
                           onChange={(e) => setEditStatus(e.target.value)}
                         >
@@ -273,13 +273,13 @@ export default function CustomersPage() {
                         <button
                           onClick={handleUpdate}
                           disabled={editLoading[customer._id]}
-                          className="w-full bg-green-600 text-white py-1 px-2 rounded text-sm hover:bg-green-700 transition disabled:opacity-50"
+                          className="btn-success btn-sm w-full"
                         >
                           {editLoading[customer._id] ? "Saving..." : "Save"}
                         </button>
                         <button
                           onClick={cancelEdit}
-                          className="w-full bg-zinc-500 text-white py-1 px-2 rounded text-sm hover:bg-zinc-600 transition"
+                          className="btn-neutral btn-sm w-full"
                         >
                           Cancel
                         </button>
@@ -297,9 +297,9 @@ export default function CustomersPage() {
                     </td>
                     <td className="p-3 text-sm text-zinc-600">
                       <span
-                        className={`px-2 py-1 rounded text-xs font-medium ${
+                        className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                           customer.status === "active"
-                            ? "bg-green-100 text-green-700"
+                            ? "bg-emerald-100 text-emerald-700"
                             : "bg-zinc-100 text-zinc-700"
                         }`}
                       >
@@ -309,14 +309,14 @@ export default function CustomersPage() {
                     <td className="p-3 space-y-1">
                       <button
                         onClick={() => startEdit(customer)}
-                        className="w-full bg-blue-600 text-white py-1 px-2 rounded text-sm hover:bg-blue-700 transition"
+                        className="btn-info btn-sm w-full"
                       >
                         Edit
                       </button>
                       <button
                         onClick={() => handleDelete(customer._id)}
                         disabled={editLoading[customer._id]}
-                        className="w-full bg-red-600 text-white py-1 px-2 rounded text-sm hover:bg-red-700 transition disabled:opacity-50"
+                        className="btn-danger btn-sm w-full"
                       >
                         {editLoading[customer._id] ? "Deleting..." : "Delete"}
                       </button>

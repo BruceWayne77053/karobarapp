@@ -89,14 +89,14 @@ export default function ProductsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900">Products</h1>
-          <p className="text-zinc-600">Manage your shop products.</p>
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-900">Products</h1>
+          <p className="mt-1 text-sm text-zinc-500">Manage your shop products.</p>
         </div>
         <Link
           href="/dashboard/products/add"
-          className="bg-black text-white px-4 py-2 rounded hover:bg-zinc-800 transition font-medium text-sm"
+          className="btn-primary"
         >
           Add Product
         </Link>
@@ -105,8 +105,8 @@ export default function ProductsPage() {
       {loading ? (
         <p className="text-zinc-500">Loading products...</p>
       ) : (
-        <div className="bg-white p-6 rounded-lg shadow border border-zinc-200">
-          <h2 className="text-lg font-semibold mb-4 text-zinc-900">Product List</h2>
+        <div className="card">
+          <h2 className="text-base font-semibold mb-4 text-zinc-900">Product List</h2>
           {products.length === 0 ? (
             <p className="text-zinc-500">No products found.</p>
           ) : (
@@ -118,6 +118,7 @@ export default function ProductsPage() {
                     <th className="p-3 text-sm font-semibold text-zinc-700">SKU</th>
                     <th className="p-3 text-sm font-semibold text-zinc-700">Name</th>
                     <th className="p-3 text-sm font-semibold text-zinc-700">Price</th>
+                    <th className="p-3 text-sm font-semibold text-zinc-700">Available Qty</th>
                     <th className="p-3 text-sm font-semibold text-zinc-700">Category</th>
                     <th className="p-3 text-sm font-semibold text-zinc-700">Status</th>
                     <th className="p-3 text-sm font-semibold text-zinc-700">Actions</th>
@@ -133,17 +134,17 @@ export default function ProductsPage() {
                               key={i}
                               src={url}
                               alt=""
-                              className="w-10 h-10 object-cover rounded border border-zinc-200"
+                              className="h-10 w-10 rounded-lg border border-zinc-200 object-cover"
                             />
                           ))}
                           {(product.images || []).length > 4 && (
-                            <span className="text-xs text-zinc-500 flex items-center justify-center w-10 h-10 rounded border border-zinc-200">
+                            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-xs text-zinc-500">
                               +{(product.images || []).length - 4}
                             </span>
                           )}
                           {(product.images || []).length === 0 && (
-                            <span className="text-xs text-zinc-400 flex items-center justify-center w-10 h-10 rounded border border-zinc-200">
-                              No image
+                            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-dashed border-zinc-200 bg-zinc-50 text-xs text-zinc-400">
+                              —
                             </span>
                           )}
                         </div>
@@ -157,14 +158,25 @@ export default function ProductsPage() {
                       <td className="p-3 text-sm text-zinc-700">
                         ${Number(product.price || 0).toLocaleString()}
                       </td>
+                      <td className="p-3 text-sm">
+                        <span
+                          className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                            Number(product.availableQty || 0) > 0
+                              ? "bg-emerald-100 text-emerald-700"
+                              : "bg-rose-100 text-rose-700"
+                          }`}
+                        >
+                          {Number(product.availableQty || 0)}
+                        </span>
+                      </td>
                       <td className="p-3 text-sm text-zinc-600">
                         {categoryName(product.cid)}
                       </td>
                       <td className="p-3 text-sm">
                         <span
-                          className={`px-2 py-1 rounded text-xs font-medium ${
+                          className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                             product.status === "active"
-                              ? "bg-green-100 text-green-700"
+                              ? "bg-emerald-100 text-emerald-700"
                               : "bg-zinc-100 text-zinc-700"
                           }`}
                         >
@@ -174,14 +186,14 @@ export default function ProductsPage() {
                       <td className="p-3 space-y-1">
                         <Link
                           href={`/dashboard/products/${product._id}/edit`}
-                          className="w-full bg-blue-600 text-white py-1 px-2 rounded text-sm hover:bg-blue-700 transition block text-center"
+                          className="btn-info btn-sm w-full"
                         >
                           Edit
                         </Link>
                         <button
                           onClick={() => handleDelete(product._id)}
                           disabled={rowLoading[product._id]}
-                          className="w-full bg-red-600 text-white py-1 px-2 rounded text-sm hover:bg-red-700 transition disabled:opacity-50 block text-center"
+                          className="btn-danger btn-sm w-full"
                         >
                           {rowLoading[product._id] ? "Deleting..." : "Delete"}
                         </button>

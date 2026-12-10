@@ -19,7 +19,7 @@ export default function ImageUploader({ images = [], onAdd, onRemove }) {
 
   return (
     <div>
-      <label className="block text-sm font-medium text-zinc-700 mb-1">
+      <label className="mb-1.5 block text-sm font-medium text-zinc-700">
         Images
       </label>
       <p className="text-xs text-zinc-500 mb-2">
@@ -33,13 +33,13 @@ export default function ImageUploader({ images = [], onAdd, onRemove }) {
               <img
                 src={url}
                 alt={`Product image ${index + 1}`}
-                className="w-full h-24 object-cover rounded border border-zinc-200"
+                className="h-24 w-full rounded-xl border border-zinc-200 object-cover"
               />
               <button
                 type="button"
                 onClick={() => onRemove(index)}
                 aria-label={`Remove image ${index + 1}`}
-                className="absolute top-1 right-1 w-6 h-6 flex items-center justify-center rounded-full bg-red-600 text-white text-sm leading-none opacity-90 hover:opacity-100"
+                className="absolute top-1 right-1 flex h-6 w-6 items-center justify-center rounded-full bg-rose-600 text-sm leading-none text-white shadow-sm transition hover:bg-rose-500"
               >
                 ×
               </button>
@@ -66,14 +66,14 @@ export default function ImageUploader({ images = [], onAdd, onRemove }) {
             type="button"
             onClick={() => open()}
             disabled={isLoading}
-            className="text-sm bg-black text-white px-4 py-2 rounded hover:bg-zinc-800 transition font-medium disabled:opacity-50"
+            className="text-sm btn-primary"
           >
             {isLoading ? "Opening uploader..." : "+ Upload images"}
           </button>
         )}
       </CldUploadWidget>
 
-      {error && <p className="text-xs text-red-600 mt-2">{error}</p>}
+      {error && <p className="mt-2 text-xs text-rose-600">{error}</p>}
     </div>
   );
 }
