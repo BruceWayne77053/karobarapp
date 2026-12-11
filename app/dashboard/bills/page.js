@@ -17,9 +17,9 @@ function formatDate(value) {
 }
 
 function statusClasses(status) {
-  if (status === "paid") return "bg-emerald-100 text-emerald-700";
-  if (status === "partial") return "bg-amber-100 text-amber-700";
-  return "bg-rose-100 text-rose-700";
+  if (status === "paid") return "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+  if (status === "partial") return "bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300";
+  return "bg-rose-100 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300";
 }
 
 export default function SupplierBillsPage() {
@@ -97,8 +97,8 @@ export default function SupplierBillsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900">Supplier Bills</h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Supplier Bills</h1>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             View and search bills generated from purchases.
           </p>
         </div>
@@ -112,16 +112,16 @@ export default function SupplierBillsPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="stat-card">
-          <p className="text-sm text-zinc-500">Total Billed</p>
-          <p className="text-2xl font-bold tracking-tight text-zinc-900">{money(totalBilled)}</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">Total Billed</p>
+          <p className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">{money(totalBilled)}</p>
         </div>
         <div className="stat-card">
-          <p className="text-sm text-zinc-500">Total Paid</p>
-          <p className="text-2xl font-bold text-green-600">{money(totalPaid)}</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">Total Paid</p>
+          <p className="text-2xl font-bold text-green-600 dark:text-green-400">{money(totalPaid)}</p>
         </div>
         <div className="stat-card">
-          <p className="text-sm text-zinc-500">Outstanding</p>
-          <p className="text-2xl font-bold text-rose-600">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">Outstanding</p>
+          <p className="text-2xl font-bold text-rose-600 dark:text-rose-400">
             {money(totalOutstanding)}
           </p>
         </div>
@@ -130,7 +130,7 @@ export default function SupplierBillsPage() {
       <div className="card">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
           <div className="flex-1">
-            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Search
             </label>
             <input
@@ -142,7 +142,7 @@ export default function SupplierBillsPage() {
             />
           </div>
           <div className="sm:w-48">
-            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Status
             </label>
             <select
@@ -171,47 +171,47 @@ export default function SupplierBillsPage() {
         </div>
 
         {loading ? (
-          <p className="text-zinc-500">Loading bills...</p>
+          <p className="text-zinc-500 dark:text-zinc-400">Loading bills...</p>
         ) : bills.length === 0 ? (
-          <p className="text-zinc-500">No supplier bills found.</p>
+          <p className="text-zinc-500 dark:text-zinc-400">No supplier bills found.</p>
         ) : filteredBills.length === 0 ? (
-          <p className="text-zinc-500">
+          <p className="text-zinc-500 dark:text-zinc-400">
             No bills match your search. Try a different term or status.
           </p>
         ) : (
           <>
-            <p className="text-xs text-zinc-500 mb-3">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
               Showing {filteredBills.length} of {bills.length} bill(s)
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-zinc-200">
-                    <th className="p-3 text-sm font-semibold text-zinc-700">
+                  <tr className="border-b border-zinc-200 dark:border-zinc-800">
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                       Bill No.
                     </th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700">
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                       Supplier
                     </th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700">
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                       Bill Date
                     </th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700">
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                       Due Date
                     </th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700 text-right">
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right">
                       Amount
                     </th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700 text-right">
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right">
                       Paid
                     </th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700 text-right">
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right">
                       Balance
                     </th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700">
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                       Status
                     </th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700">
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                       Action
                     </th>
                   </tr>
@@ -223,29 +223,29 @@ export default function SupplierBillsPage() {
                       Number(bill.paidAmount || 0);
 
                     return (
-                      <tr key={bill._id} className="border-b border-zinc-100">
-                        <td className="p-3 text-sm text-zinc-700 font-mono">
+                      <tr key={bill._id} className="border-b border-zinc-100 dark:border-zinc-800">
+                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 font-mono">
                           {bill.billNumber}
                         </td>
-                        <td className="p-3 text-sm text-zinc-700">
+                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">
                           <p>{bill.supplier?.name || bill.supplierName}</p>
-                          <p className="text-xs text-zinc-500">
+                          <p className="text-xs text-zinc-500 dark:text-zinc-400">
                             {bill.supplier?.phone || bill.supplierPhone || "-"}
                           </p>
                         </td>
-                        <td className="p-3 text-sm text-zinc-600">
+                        <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
                           {formatDate(bill.createdAt)}
                         </td>
-                        <td className="p-3 text-sm text-zinc-600">
+                        <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
                           {formatDate(bill.dueDate)}
                         </td>
-                        <td className="p-3 text-sm text-zinc-700 text-right">
+                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 text-right">
                           {money(bill.amount)}
                         </td>
-                        <td className="p-3 text-sm text-zinc-700 text-right">
+                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 text-right">
                           {money(bill.paidAmount)}
                         </td>
-                        <td className="p-3 text-sm text-zinc-700 text-right">
+                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 text-right">
                           {money(balance)}
                         </td>
                         <td className="p-3 text-sm">

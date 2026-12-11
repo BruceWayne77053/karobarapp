@@ -195,15 +195,15 @@ export default function AddPurchasePage() {
       <div className="space-y-2">
         <Link
           href="/dashboard/purchases"
-          className="inline-flex items-center gap-1 text-sm font-medium text-zinc-500 transition hover:text-zinc-900"
+          className="inline-flex items-center gap-1 text-sm font-medium text-zinc-500 dark:text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-50"
         >
           ← Back to Purchases
         </Link>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
             New Purchase
           </h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             Add products, quantities and costs — stock and a supplier bill are
             created automatically.
           </p>
@@ -211,17 +211,17 @@ export default function AddPurchasePage() {
       </div>
 
       <div className="card max-w-4xl">
-        <h2 className="text-lg font-semibold mb-6 text-zinc-900">
+        <h2 className="text-lg font-semibold mb-6 text-zinc-900 dark:text-zinc-50">
           Purchase Details
         </h2>
 
         {loadingData ? (
-          <p className="text-zinc-500">Loading suppliers and products...</p>
+          <p className="text-zinc-500 dark:text-zinc-400">Loading suppliers and products...</p>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+                <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                   Supplier
                 </label>
                 <select
@@ -238,14 +238,14 @@ export default function AddPurchasePage() {
                   ))}
                 </select>
                 {suppliers.length === 0 && (
-                  <p className="mt-1 text-xs text-rose-600">
+                  <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
                     No active suppliers found. Add a supplier first.
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+                <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                   Purchase Date
                 </label>
                 <input
@@ -258,7 +258,7 @@ export default function AddPurchasePage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+                <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                   Bill Due Date
                 </label>
                 <input
@@ -273,13 +273,13 @@ export default function AddPurchasePage() {
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="block text-sm font-medium text-zinc-700">
+                <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                   Products
                 </label>
                 <button
                   type="button"
                   onClick={addItem}
-                  className="text-sm font-semibold text-zinc-500 underline-offset-4 transition hover:text-zinc-900 hover:underline"
+                  className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 underline-offset-4 transition hover:text-zinc-900 dark:hover:text-zinc-50 hover:underline"
                 >
                   + Add product
                 </button>
@@ -289,7 +289,7 @@ export default function AddPurchasePage() {
                 {form.items.map((item, index) => (
                   <div
                     key={index}
-                    className="grid grid-cols-1 items-end gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/60 p-3 md:grid-cols-12"
+                    className="grid grid-cols-1 items-end gap-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-800/60 p-3 md:grid-cols-12"
                   >
                     <div className="md:col-span-5">
                       <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-zinc-400">
@@ -348,7 +348,7 @@ export default function AddPurchasePage() {
                       <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-zinc-400">
                         Line Total
                       </label>
-                      <p className="px-3 py-2 text-sm font-medium text-zinc-800">
+                      <p className="px-3 py-2 text-sm font-medium text-zinc-800 dark:text-zinc-100">
                         {money(lineTotal(item))}
                       </p>
                     </div>
@@ -358,7 +358,7 @@ export default function AddPurchasePage() {
                         type="button"
                         onClick={() => removeItem(index)}
                         disabled={form.items.length <= 1}
-                        className="w-full py-2 text-sm font-medium text-rose-600 transition hover:text-rose-700 disabled:opacity-40"
+                        className="w-full py-2 text-sm font-medium text-rose-600 dark:text-rose-400 transition hover:text-rose-700 dark:hover:text-rose-300 disabled:opacity-40"
                       >
                         Remove
                       </button>
@@ -369,7 +369,7 @@ export default function AddPurchasePage() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+              <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                 Note
               </label>
               <textarea
@@ -381,8 +381,8 @@ export default function AddPurchasePage() {
               />
             </div>
 
-            <div className="flex flex-col gap-3 border-t border-zinc-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-lg font-semibold text-zinc-900">
+            <div className="flex flex-col gap-3 border-t border-zinc-200 dark:border-zinc-800 pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
                 Total: {money(totalAmount)}
               </p>
               <button

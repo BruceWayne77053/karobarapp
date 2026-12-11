@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import ThemeToggle from "../components/ThemeToggle";
 
 const ICONS = {
   dashboard:
@@ -64,6 +65,7 @@ function NavIcon({ name, className = "h-5 w-5" }) {
 export default function DashboardShell({ children }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   function isActive(href) {
     if (href === "/dashboard") return pathname === "/dashboard";
@@ -77,39 +79,77 @@ export default function DashboardShell({ children }) {
   const title = activeItem?.label || "Dashboard";
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 dark:bg-zinc-950">
       {mobileOpen && (
         <button
           type="button"
           aria-label="Close navigation"
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-zinc-900/40 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-zinc-900/40 dark:bg-zinc-800/40 backdrop-blur-sm lg:hidden"
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-zinc-200/80 bg-white transition-transform duration-200 lg:translate-x-0 print:hidden ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 transition-all duration-200 lg:translate-x-0 print:hidden ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        } ${collapsed ? "lg:w-20" : "lg:w-64"}`}
       >
-        <div className="flex h-16 items-center gap-3 border-b border-zinc-100 px-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-400 text-sm font-black text-white shadow-md">
+        <div
+          className={`flex h-16 items-center gap-3 border-b border-zinc-100 dark:border-zinc-800 px-5 ${
+            collapsed ? "lg:justify-center lg:px-0" : ""
+          }`}
+        >
+          <div
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-400 text-sm font-black text-white shadow-md ${
+              collapsed ? "lg:hidden" : ""
+            }`}
+          >
             D
           </div>
-          <div className="leading-tight">
-            <p className="text-sm font-bold tracking-tight text-zinc-900">
+          <div className={`leading-tight ${collapsed ? "lg:hidden" : ""}`}>
+            <p className="text-sm font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
               Dukan
             </p>
             <p className="text-[11px] font-medium uppercase tracking-widest text-zinc-400">
               Management
             </p>
           </div>
+          <button
+            type="button"
+            onClick={() => setCollapsed((prev) => !prev)}
+            aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
+            aria-expanded={!collapsed}
+            title={collapsed ? "Expand navigation" : "Collapse navigation"}
+            className={`hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-600 shadow-sm transition hover:bg-zinc-50 hover:text-zinc-900 lg:inline-flex dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 ${
+              collapsed ? "" : "ml-auto"
+            }`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              className="h-5 w-5"
+              aria-hidden="true"
+            >
+              <path d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+            </svg>
+          </button>
         </div>
 
-        <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
+        <nav
+          className={`flex-1 space-y-6 overflow-y-auto px-3 py-5 ${
+            collapsed ? "lg:px-2" : ""
+          }`}
+        >
           {NAV_GROUPS.map((group) => (
             <div key={group.label}>
-              <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
+              <p
+                className={`px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-400 ${
+                  collapsed ? "lg:hidden" : ""
+                }`}
+              >
                 {group.label}
               </p>
               <div className="space-y-1">
@@ -121,19 +161,24 @@ export default function DashboardShell({ children }) {
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
+                      title={item.label}
                       className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+                        collapsed ? "lg:justify-center lg:px-2" : ""
+                      } ${
                         active
-                          ? "bg-zinc-900 text-white shadow-sm"
-                          : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
+                          ? "bg-zinc-900 dark:bg-zinc-800 text-white shadow-sm"
+                          : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-50"
                       }`}
                     >
                       <NavIcon
                         name={item.icon}
-                        className={`h-5 w-5 ${
+                        className={`h-5 w-5 shrink-0 ${
                           active ? "text-white" : "text-zinc-400"
                         }`}
                       />
-                      {item.label}
+                      <span className={collapsed ? "lg:hidden" : ""}>
+                        {item.label}
+                      </span>
                     </Link>
                   );
                 })}
@@ -142,21 +187,29 @@ export default function DashboardShell({ children }) {
           ))}
         </nav>
 
-        <div className="m-3 rounded-2xl border border-zinc-200/80 bg-zinc-50 p-4">
-          <p className="text-xs font-semibold text-zinc-800">Admin workspace</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
+        <div
+          className={`m-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-800 p-4 ${
+            collapsed ? "lg:hidden" : ""
+          }`}
+        >
+          <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-100">Admin workspace</p>
+          <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
             Inventory, supplier bills and purchasing in one place.
           </p>
         </div>
       </aside>
 
-      <div className="flex min-h-screen flex-col lg:pl-64">
-        <header className="sticky top-0 z-30 border-b border-zinc-200/80 bg-white/80 backdrop-blur print:hidden">
+      <div
+        className={`flex min-h-screen flex-col transition-[padding] duration-200 ${
+          collapsed ? "lg:pl-20" : "lg:pl-64"
+        }`}
+      >
+        <header className="sticky top-0 z-30 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 backdrop-blur print:hidden">
           <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-xl border border-zinc-200 bg-white p-2 text-zinc-600 shadow-sm lg:hidden"
+              className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2 text-zinc-600 dark:text-zinc-400 shadow-sm lg:hidden"
               aria-label="Open navigation"
             >
               <svg
@@ -173,26 +226,30 @@ export default function DashboardShell({ children }) {
             </button>
 
             <div className="min-w-0">
-              <p className="hidden text-[10px] font-semibold uppercase tracking-widest text-zinc-400 sm:block">
-                Dukan Management
-              </p>
-              <h1 className="truncate text-sm font-semibold text-zinc-900">
+              {collapsed && (
+                <p className="hidden text-[10px] font-semibold uppercase tracking-widest text-zinc-400 lg:block">
+                  Dukan Management
+                </p>
+              )}
+              <h1 className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-50">
                 {title}
               </h1>
             </div>
 
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
-              <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700 sm:inline-flex">
+              <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 sm:inline-flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 Admin
               </span>
 
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-900 text-xs font-bold text-white">
+              <ThemeToggle />
+
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-900 dark:bg-zinc-800 text-xs font-bold text-white">
                 A
               </div>
 
               <form action="/api/logout" method="POST">
-                <button className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 shadow-sm transition hover:bg-zinc-50">
+                <button className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300 shadow-sm transition hover:bg-zinc-50 dark:hover:bg-zinc-800">
                   Logout
                 </button>
               </form>

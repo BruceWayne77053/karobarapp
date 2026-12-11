@@ -27,9 +27,9 @@ function formatDate(value) {
 }
 
 function statusClasses(status) {
-  if (status === "paid") return "bg-emerald-100 text-emerald-700";
-  if (status === "partial") return "bg-amber-100 text-amber-700";
-  return "bg-rose-100 text-rose-700";
+  if (status === "paid") return "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+  if (status === "partial") return "bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300";
+  return "bg-rose-100 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300";
 }
 
 function StatIcon({ name }) {
@@ -95,7 +95,7 @@ export default function Dashboard() {
 
   if (error) {
     return (
-      <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700">
+      <div className="rounded-2xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 p-6 text-sm text-rose-700 dark:text-rose-300">
         {error}
       </div>
     );
@@ -104,12 +104,12 @@ export default function Dashboard() {
   if (!data) {
     return (
       <div className="space-y-6">
-        <div className="h-48 animate-pulse rounded-3xl bg-zinc-200/70" />
+        <div className="h-48 animate-pulse rounded-3xl bg-zinc-200/70 dark:bg-zinc-800/70" />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[0, 1, 2, 3].map((item) => (
             <div
               key={item}
-              className="h-28 animate-pulse rounded-2xl bg-zinc-200/70"
+              className="h-28 animate-pulse rounded-2xl bg-zinc-200/70 dark:bg-zinc-800/70"
             />
           ))}
         </div>
@@ -141,28 +141,28 @@ export default function Dashboard() {
       value: data.products.length,
       hint: `${stockUnits} unit(s) in stock`,
       icon: "products",
-      tone: "bg-indigo-50 text-indigo-600",
+      tone: "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
     },
     {
       label: "Suppliers",
       value: data.suppliers.length,
       hint: "Active vendor accounts",
       icon: "suppliers",
-      tone: "bg-emerald-50 text-emerald-600",
+      tone: "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
     },
     {
       label: "Purchases",
       value: data.purchases.length,
       hint: "Recorded purchase entries",
       icon: "purchases",
-      tone: "bg-amber-50 text-amber-600",
+      tone: "bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400",
     },
     {
       label: "Outstanding",
       value: money(outstanding),
       hint: `${unpaidBills} bill(s) awaiting payment`,
       icon: "bills",
-      tone: "bg-rose-50 text-rose-600",
+      tone: "bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400",
     },
   ];
 
@@ -209,7 +209,7 @@ export default function Dashboard() {
                 <p className="text-xs font-medium uppercase tracking-wide text-zinc-400">
                   {stat.label}
                 </p>
-                <p className="mt-2 text-2xl font-bold tracking-tight text-zinc-900">
+                <p className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
                   {stat.value}
                 </p>
               </div>
@@ -219,7 +219,7 @@ export default function Dashboard() {
                 <StatIcon name={stat.icon} />
               </span>
             </div>
-            <p className="mt-3 text-xs text-zinc-500">{stat.hint}</p>
+            <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">{stat.hint}</p>
           </div>
         ))}
       </section>
@@ -228,23 +228,23 @@ export default function Dashboard() {
         <div className="card xl:col-span-3">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-base font-semibold text-zinc-900">
+              <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
                 Recent purchases
               </h2>
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 Latest stock entries and their bills
               </p>
             </div>
             <Link
               href="/dashboard/purchases"
-              className="text-xs font-semibold text-zinc-600 underline-offset-4 hover:text-zinc-900 hover:underline"
+              className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-50 hover:underline"
             >
               View all
             </Link>
           </div>
 
           {recentPurchases.length === 0 ? (
-            <p className="py-10 text-center text-sm text-zinc-500">
+            <p className="py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
               No purchases yet. Record your first purchase to get started.
             </p>
           ) : (
@@ -261,8 +261,8 @@ export default function Dashboard() {
                 </thead>
                 <tbody>
                   {recentPurchases.map((purchase) => (
-                    <tr key={purchase._id} className="border-b border-zinc-100">
-                      <td className="p-3 text-sm font-medium text-zinc-800">
+                    <tr key={purchase._id} className="border-b border-zinc-100 dark:border-zinc-800">
+                      <td className="p-3 text-sm font-medium text-zinc-800 dark:text-zinc-100">
                         <Link
                           href={`/dashboard/purchases/${purchase._id}/bill`}
                           className="font-mono text-xs hover:underline"
@@ -270,13 +270,13 @@ export default function Dashboard() {
                           {purchase.invoiceNo}
                         </Link>
                       </td>
-                      <td className="p-3 text-sm text-zinc-600">
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
                         {purchase.supplier?.name || "-"}
                       </td>
-                      <td className="p-3 text-xs text-zinc-500">
+                      <td className="p-3 text-xs text-zinc-500 dark:text-zinc-400">
                         {formatDate(purchase.purchaseDate)}
                       </td>
-                      <td className="p-3 text-right text-sm text-zinc-700">
+                      <td className="p-3 text-right text-sm text-zinc-700 dark:text-zinc-300">
                         {money(purchase.totalAmount)}
                       </td>
                       <td className="p-3">
@@ -303,23 +303,23 @@ export default function Dashboard() {
         <div className="card xl:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-base font-semibold text-zinc-900">
+              <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
                 Low stock
               </h2>
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 Products with 2 units or fewer
               </p>
             </div>
             <Link
               href="/dashboard/products"
-              className="text-xs font-semibold text-zinc-600 underline-offset-4 hover:text-zinc-900 hover:underline"
+              className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-50 hover:underline"
             >
               Products
             </Link>
           </div>
 
           {lowStock.length === 0 ? (
-            <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-sm text-emerald-700">
+            <div className="rounded-xl border border-emerald-100 dark:border-emerald-500/20 bg-emerald-50 dark:bg-emerald-500/10 p-4 text-sm text-emerald-700 dark:text-emerald-300">
               All products are above the low-stock threshold.
             </div>
           ) : (
@@ -327,19 +327,19 @@ export default function Dashboard() {
               {lowStock.map((product) => (
                 <li
                   key={product._id}
-                  className="flex items-center justify-between rounded-xl border border-zinc-100 bg-zinc-50/60 px-3 py-2.5"
+                  className="flex items-center justify-between rounded-xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-800/60 px-3 py-2.5"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-zinc-800">
+                    <p className="truncate text-sm font-medium text-zinc-800 dark:text-zinc-100">
                       {product.name}
                     </p>
-                    <p className="text-[11px] text-zinc-500">{product.sku}</p>
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">{product.sku}</p>
                   </div>
                   <span
                     className={`ml-3 shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
                       Number(product.availableQty || 0) === 0
-                        ? "bg-rose-100 text-rose-700"
-                        : "bg-amber-100 text-amber-700"
+                        ? "bg-rose-100 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                        : "bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300"
                     }`}
                   >
                     {Number(product.availableQty || 0)} left

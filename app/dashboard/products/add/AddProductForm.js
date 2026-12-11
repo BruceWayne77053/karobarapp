@@ -109,26 +109,26 @@ export default function AddProductPage() {
       <div className="space-y-2">
         <Link
           href="/dashboard/products"
-          className="inline-flex items-center gap-1 text-sm font-medium text-zinc-500 transition hover:text-zinc-900"
+          className="inline-flex items-center gap-1 text-sm font-medium text-zinc-500 dark:text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-50"
         >
           ← Back to Products
         </Link>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
             Add Product
           </h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             Create a product with pricing, category and images.
           </p>
         </div>
       </div>
 
       <div className="card max-w-2xl">
-        <h2 className="text-lg font-semibold mb-6 text-zinc-900">Product Details</h2>
+        <h2 className="text-lg font-semibold mb-6 text-zinc-900 dark:text-zinc-50">Product Details</h2>
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+              <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                 SKU
               </label>
               <input
@@ -141,7 +141,7 @@ export default function AddProductPage() {
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+              <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                 Name
               </label>
               <input
@@ -156,7 +156,7 @@ export default function AddProductPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Price
             </label>
             <input
@@ -172,7 +172,7 @@ export default function AddProductPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Details
             </label>
             <textarea
@@ -185,7 +185,7 @@ export default function AddProductPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Category
             </label>
             <select
@@ -204,7 +204,7 @@ export default function AddProductPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Status
             </label>
             <select

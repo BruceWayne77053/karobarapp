@@ -143,17 +143,17 @@ export default function CategoriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-900">Categories</h1>
-        <p className="mt-1 text-sm text-zinc-500">
+        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Categories</h1>
+        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
           Manage your shop categories.
         </p>
       </div>
 
       <div className="card">
-        <h2 className="text-base font-semibold mb-4 text-zinc-900">Add Category</h2>
+        <h2 className="text-base font-semibold mb-4 text-zinc-900 dark:text-zinc-50">Add Category</h2>
         <form onSubmit={handleSubmit} className="space-y-4 max-w-md">
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               ID
             </label>
             <input
@@ -166,7 +166,7 @@ export default function CategoriesPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Category Name
             </label>
             <input
@@ -179,7 +179,7 @@ export default function CategoriesPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Status
             </label>
             <select
@@ -202,17 +202,17 @@ export default function CategoriesPage() {
       </div>
 
       <div className="card">
-        <h2 className="text-base font-semibold mb-4 text-zinc-900">Category List</h2>
+        <h2 className="text-base font-semibold mb-4 text-zinc-900 dark:text-zinc-50">Category List</h2>
         {categories.length === 0 ? (
-          <p className="text-zinc-500">No categories found.</p>
+          <p className="text-zinc-500 dark:text-zinc-400">No categories found.</p>
         ) : (
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-zinc-200">
-                <th className="p-3 text-sm font-semibold text-zinc-700">ID</th>
-                <th className="p-3 text-sm font-semibold text-zinc-700">Name</th>
-                <th className="p-3 text-sm font-semibold text-zinc-700">Status</th>
-                <th className="p-3 text-sm font-semibold text-zinc-700">Actions</th>
+              <tr className="border-b border-zinc-200 dark:border-zinc-800">
+                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">ID</th>
+                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Name</th>
+                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Status</th>
+                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -220,8 +220,8 @@ export default function CategoriesPage() {
                 const isEditing = editingId === cat.id;
                 if (isEditing) {
                   return (
-                    <tr key={cat.id} className="border-b border-zinc-100">
-                      <td className="p-3 text-sm text-zinc-600">{cat.id}</td>
+                    <tr key={cat.id} className="border-b border-zinc-100 dark:border-zinc-800">
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">{cat.id}</td>
                       <td className="p-3">
                         <input
                           type="text"
@@ -260,15 +260,15 @@ export default function CategoriesPage() {
                 }
 
                 return (
-                  <tr key={cat.id} className="border-b border-zinc-100">
-                    <td className="p-3 text-sm text-zinc-600">{cat.id}</td>
-                    <td className="p-3 text-sm text-zinc-700">{cat.name}</td>
-                    <td className="p-3 text-sm text-zinc-600">
+                  <tr key={cat.id} className="border-b border-zinc-100 dark:border-zinc-800">
+                    <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">{cat.id}</td>
+                    <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">{cat.name}</td>
+                    <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
                       <span
                         className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                           cat.status === "active"
-                            ? "bg-emerald-100 text-emerald-700"
-                            : "bg-zinc-100 text-zinc-700"
+                            ? "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                            : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
                         }`}
                       >
                         {cat.status}

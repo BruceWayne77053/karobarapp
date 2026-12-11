@@ -155,15 +155,15 @@ export default function CustomersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-900">Customers</h1>
-        <p className="mt-1 text-sm text-zinc-500">Manage your shop customers.</p>
+        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Customers</h1>
+        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Manage your shop customers.</p>
       </div>
 
       <div className="card">
-        <h2 className="text-base font-semibold mb-4 text-zinc-900">Add Customer</h2>
+        <h2 className="text-base font-semibold mb-4 text-zinc-900 dark:text-zinc-50">Add Customer</h2>
         <form onSubmit={handleSubmit} className="space-y-4 max-w-md">
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Customer Name
             </label>
             <input
@@ -176,7 +176,7 @@ export default function CustomersPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Phone Number
             </label>
             <input
@@ -189,7 +189,7 @@ export default function CustomersPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+            <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Initial Balance
             </label>
             <input
@@ -212,20 +212,20 @@ export default function CustomersPage() {
       </div>
 
       <div className="card">
-        <h2 className="text-base font-semibold mb-4 text-zinc-900">Customer List</h2>
+        <h2 className="text-base font-semibold mb-4 text-zinc-900 dark:text-zinc-50">Customer List</h2>
         {customers.length === 0 ? (
-          <p className="text-zinc-500">No customers found.</p>
+          <p className="text-zinc-500 dark:text-zinc-400">No customers found.</p>
         ) : (
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-zinc-200">
-                <th className="p-3 text-sm font-semibold text-zinc-700">Name</th>
-                <th className="p-3 text-sm font-semibold text-zinc-700">Phone</th>
-                <th className="p-3 text-sm font-semibold text-zinc-700">
+              <tr className="border-b border-zinc-200 dark:border-zinc-800">
+                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Name</th>
+                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Phone</th>
+                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                   Initial Balance
                 </th>
-                <th className="p-3 text-sm font-semibold text-zinc-700">Status</th>
-                <th className="p-3 text-sm font-semibold text-zinc-700">Actions</th>
+                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Status</th>
+                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -233,7 +233,7 @@ export default function CustomersPage() {
                 const isEditing = editingId === customer._id;
                 if (isEditing) {
                   return (
-                    <tr key={customer._id} className="border-b border-zinc-100">
+                    <tr key={customer._id} className="border-b border-zinc-100 dark:border-zinc-800">
                       <td className="p-3">
                         <input
                           type="text"
@@ -289,18 +289,18 @@ export default function CustomersPage() {
                 }
 
                 return (
-                  <tr key={customer._id} className="border-b border-zinc-100">
-                    <td className="p-3 text-sm text-zinc-700">{customer.name}</td>
-                    <td className="p-3 text-sm text-zinc-600">{customer.phone}</td>
-                    <td className="p-3 text-sm text-zinc-600">
+                  <tr key={customer._id} className="border-b border-zinc-100 dark:border-zinc-800">
+                    <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">{customer.name}</td>
+                    <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">{customer.phone}</td>
+                    <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
                       {Number(customer.initialBalance || 0).toLocaleString()}
                     </td>
-                    <td className="p-3 text-sm text-zinc-600">
+                    <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
                       <span
                         className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                           customer.status === "active"
-                            ? "bg-emerald-100 text-emerald-700"
-                            : "bg-zinc-100 text-zinc-700"
+                            ? "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                            : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
                         }`}
                       >
                         {customer.status}

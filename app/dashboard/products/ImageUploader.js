@@ -19,10 +19,10 @@ export default function ImageUploader({ images = [], onAdd, onRemove }) {
 
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+      <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
         Images
       </label>
-      <p className="text-xs text-zinc-500 mb-2">
+      <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-2">
         Upload one or more images. They are stored on Cloudinary.
       </p>
 
@@ -33,7 +33,7 @@ export default function ImageUploader({ images = [], onAdd, onRemove }) {
               <img
                 src={url}
                 alt={`Product image ${index + 1}`}
-                className="h-24 w-full rounded-xl border border-zinc-200 object-cover"
+                className="h-24 w-full rounded-xl border border-zinc-200 dark:border-zinc-800 object-cover"
               />
               <button
                 type="button"
@@ -73,7 +73,7 @@ export default function ImageUploader({ images = [], onAdd, onRemove }) {
         )}
       </CldUploadWidget>
 
-      {error && <p className="mt-2 text-xs text-rose-600">{error}</p>}
+      {error && <p className="mt-2 text-xs text-rose-600 dark:text-rose-400">{error}</p>}
     </div>
   );
 }

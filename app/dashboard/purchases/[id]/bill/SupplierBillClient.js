@@ -24,9 +24,9 @@ function toInputDate(date) {
 }
 
 function statusClasses(status) {
-  if (status === "paid") return "bg-emerald-100 text-emerald-700";
-  if (status === "partial") return "bg-amber-100 text-amber-700";
-  return "bg-rose-100 text-rose-700";
+  if (status === "paid") return "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+  if (status === "partial") return "bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300";
+  return "bg-rose-100 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300";
 }
 
 export default function SupplierBillPage({ id }) {
@@ -144,16 +144,16 @@ export default function SupplierBillPage({ id }) {
   }
 
   if (loading) {
-    return <p className="text-zinc-500">Loading bill...</p>;
+    return <p className="text-zinc-500 dark:text-zinc-400">Loading bill...</p>;
   }
 
   if (error || !purchase) {
     return (
       <div className="space-y-4">
-        <p className="text-rose-600">{error || "Purchase not found"}</p>
+        <p className="text-rose-600 dark:text-rose-400">{error || "Purchase not found"}</p>
         <Link
           href="/dashboard/purchases"
-          className="text-sm font-medium text-zinc-500 underline transition hover:text-zinc-900"
+          className="text-sm font-medium text-zinc-500 dark:text-zinc-400 underline transition hover:text-zinc-900 dark:hover:text-zinc-50"
         >
           ← Back to Purchases
         </Link>
@@ -170,7 +170,7 @@ export default function SupplierBillPage({ id }) {
       <div className="flex items-center justify-between print:hidden">
         <Link
           href="/dashboard/purchases"
-          className="text-sm font-medium text-zinc-500 transition hover:text-zinc-900"
+          className="text-sm font-medium text-zinc-500 dark:text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-50"
         >
           ← Back to Purchases
         </Link>
@@ -184,16 +184,16 @@ export default function SupplierBillPage({ id }) {
       </div>
 
       <div className="card max-w-4xl print:border-0 print:shadow-none">
-        <div className="flex items-start justify-between border-b border-zinc-200 pb-4 mb-6">
+        <div className="flex items-start justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4 mb-6">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
+            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
               Dukan Management
             </h1>
-            <p className="text-sm text-zinc-500">Supplier Purchase Bill</p>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">Supplier Purchase Bill</p>
           </div>
           <div className="text-right">
-            <p className="text-sm text-zinc-500">Bill No.</p>
-            <p className="font-mono font-semibold text-zinc-900">
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">Bill No.</p>
+            <p className="font-mono font-semibold text-zinc-900 dark:text-zinc-50">
               {bill?.billNumber || purchase.invoiceNo}
             </p>
             {bill && (
@@ -210,28 +210,28 @@ export default function SupplierBillPage({ id }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
           <div>
-            <h2 className="text-sm font-semibold text-zinc-500 uppercase mb-2">
+            <h2 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase mb-2">
               Supplier
             </h2>
-            <p className="text-zinc-900 font-medium">
+            <p className="text-zinc-900 dark:text-zinc-50 font-medium">
               {purchase.supplier?.name || bill?.supplierName || "-"}
             </p>
-            <p className="text-sm text-zinc-600">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
               {purchase.supplier?.phone || bill?.supplierPhone || "-"}
             </p>
           </div>
           <div className="sm:text-right">
-            <p className="text-sm text-zinc-600">
-              <span className="text-zinc-500">Purchase Date: </span>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <span className="text-zinc-500 dark:text-zinc-400">Purchase Date: </span>
               {formatDate(purchase.purchaseDate)}
             </p>
-            <p className="text-sm text-zinc-600">
-              <span className="text-zinc-500">Invoice No: </span>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <span className="text-zinc-500 dark:text-zinc-400">Invoice No: </span>
               <span className="font-mono">{purchase.invoiceNo}</span>
             </p>
             {bill?.dueDate && (
-              <p className="text-sm text-zinc-600">
-                <span className="text-zinc-500">Due Date: </span>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                <span className="text-zinc-500 dark:text-zinc-400">Due Date: </span>
                 {formatDate(bill.dueDate)}
               </p>
             )}
@@ -241,40 +241,40 @@ export default function SupplierBillPage({ id }) {
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-zinc-200">
-                <th className="py-2 px-3 text-sm font-semibold text-zinc-700">
+              <tr className="border-b border-zinc-200 dark:border-zinc-800">
+                <th className="py-2 px-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                   SKU
                 </th>
-                <th className="py-2 px-3 text-sm font-semibold text-zinc-700">
+                <th className="py-2 px-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                   Product
                 </th>
-                <th className="py-2 px-3 text-sm font-semibold text-zinc-700 text-right">
+                <th className="py-2 px-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right">
                   Qty
                 </th>
-                <th className="py-2 px-3 text-sm font-semibold text-zinc-700 text-right">
+                <th className="py-2 px-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right">
                   Unit Cost
                 </th>
-                <th className="py-2 px-3 text-sm font-semibold text-zinc-700 text-right">
+                <th className="py-2 px-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right">
                   Line Total
                 </th>
               </tr>
             </thead>
             <tbody>
               {purchase.items.map((item, index) => (
-                <tr key={index} className="border-b border-zinc-100">
-                  <td className="py-2 px-3 text-sm text-zinc-600 font-mono">
+                <tr key={index} className="border-b border-zinc-100 dark:border-zinc-800">
+                  <td className="py-2 px-3 text-sm text-zinc-600 dark:text-zinc-400 font-mono">
                     {item.sku}
                   </td>
-                  <td className="py-2 px-3 text-sm text-zinc-700">
+                  <td className="py-2 px-3 text-sm text-zinc-700 dark:text-zinc-300">
                     {item.name}
                   </td>
-                  <td className="py-2 px-3 text-sm text-zinc-700 text-right">
+                  <td className="py-2 px-3 text-sm text-zinc-700 dark:text-zinc-300 text-right">
                     {item.quantity}
                   </td>
-                  <td className="py-2 px-3 text-sm text-zinc-700 text-right">
+                  <td className="py-2 px-3 text-sm text-zinc-700 dark:text-zinc-300 text-right">
                     {money(item.unitCost)}
                   </td>
-                  <td className="py-2 px-3 text-sm text-zinc-700 text-right">
+                  <td className="py-2 px-3 text-sm text-zinc-700 dark:text-zinc-300 text-right">
                     {money(item.lineTotal)}
                   </td>
                 </tr>
@@ -285,15 +285,15 @@ export default function SupplierBillPage({ id }) {
 
         <div className="flex justify-end mb-6">
           <div className="w-full sm:w-72 space-y-2">
-            <div className="flex justify-between text-sm text-zinc-600">
+            <div className="flex justify-between text-sm text-zinc-600 dark:text-zinc-400">
               <span>Total</span>
               <span>{money(purchase.totalAmount)}</span>
             </div>
-            <div className="flex justify-between text-sm text-zinc-600">
+            <div className="flex justify-between text-sm text-zinc-600 dark:text-zinc-400">
               <span>Paid</span>
               <span>{money(bill?.paidAmount || 0)}</span>
             </div>
-            <div className="flex justify-between border-t border-zinc-200 pt-2 font-semibold text-zinc-900">
+            <div className="flex justify-between border-t border-zinc-200 dark:border-zinc-800 pt-2 font-semibold text-zinc-900 dark:text-zinc-50">
               <span>Balance Due</span>
               <span>{money(balance)}</span>
             </div>
@@ -301,41 +301,41 @@ export default function SupplierBillPage({ id }) {
         </div>
 
         {purchase.note && (
-          <p className="text-sm text-zinc-600 border-t border-zinc-200 pt-4 mb-6">
-            <span className="font-medium text-zinc-700">Note: </span>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 border-t border-zinc-200 dark:border-zinc-800 pt-4 mb-6">
+            <span className="font-medium text-zinc-700 dark:text-zinc-300">Note: </span>
             {purchase.note}
           </p>
         )}
 
         {bill && bill.payments.length > 0 && (
-          <div className="border-t border-zinc-200 pt-4 mb-6">
-            <h3 className="text-sm font-semibold text-zinc-700 mb-2">
+          <div className="border-t border-zinc-200 dark:border-zinc-800 pt-4 mb-6">
+            <h3 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
               Payment History
             </h3>
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-zinc-200">
-                  <th className="py-2 px-3 text-sm font-semibold text-zinc-700">
+                <tr className="border-b border-zinc-200 dark:border-zinc-800">
+                  <th className="py-2 px-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Date
                   </th>
-                  <th className="py-2 px-3 text-sm font-semibold text-zinc-700">
+                  <th className="py-2 px-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Amount
                   </th>
-                  <th className="py-2 px-3 text-sm font-semibold text-zinc-700">
+                  <th className="py-2 px-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Note
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {bill.payments.map((paymentItem) => (
-                  <tr key={paymentItem._id} className="border-b border-zinc-100">
-                    <td className="py-2 px-3 text-sm text-zinc-600">
+                  <tr key={paymentItem._id} className="border-b border-zinc-100 dark:border-zinc-800">
+                    <td className="py-2 px-3 text-sm text-zinc-600 dark:text-zinc-400">
                       {formatDate(paymentItem.paidOn)}
                     </td>
-                    <td className="py-2 px-3 text-sm text-zinc-700">
+                    <td className="py-2 px-3 text-sm text-zinc-700 dark:text-zinc-300">
                       {money(paymentItem.amount)}
                     </td>
-                    <td className="py-2 px-3 text-sm text-zinc-600">
+                    <td className="py-2 px-3 text-sm text-zinc-600 dark:text-zinc-400">
                       {paymentItem.note || "-"}
                     </td>
                   </tr>
@@ -345,14 +345,14 @@ export default function SupplierBillPage({ id }) {
           </div>
         )}
 
-        <p className="text-xs text-zinc-400 text-center border-t border-zinc-200 pt-4">
+        <p className="text-xs text-zinc-400 text-center border-t border-zinc-200 dark:border-zinc-800 pt-4">
           This bill was generated automatically by Dukan Management.
         </p>
       </div>
 
       {bill && balance > 0 && (
         <div className="card max-w-4xl print:hidden">
-          <h2 className="text-base font-semibold mb-4 text-zinc-900">
+          <h2 className="text-base font-semibold mb-4 text-zinc-900 dark:text-zinc-50">
             Record Payment
           </h2>
           <form
@@ -360,7 +360,7 @@ export default function SupplierBillPage({ id }) {
             className="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end"
           >
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+              <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                 Amount
               </label>
               <input
@@ -377,7 +377,7 @@ export default function SupplierBillPage({ id }) {
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+              <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                 Payment Date
               </label>
               <input
@@ -391,7 +391,7 @@ export default function SupplierBillPage({ id }) {
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-zinc-700">
+              <label className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                 Note
               </label>
               <input

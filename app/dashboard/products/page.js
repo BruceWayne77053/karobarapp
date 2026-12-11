@@ -91,8 +91,8 @@ export default function ProductsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900">Products</h1>
-          <p className="mt-1 text-sm text-zinc-500">Manage your shop products.</p>
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Products</h1>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Manage your shop products.</p>
         </div>
         <Link
           href="/dashboard/products/add"
@@ -103,30 +103,30 @@ export default function ProductsPage() {
       </div>
 
       {loading ? (
-        <p className="text-zinc-500">Loading products...</p>
+        <p className="text-zinc-500 dark:text-zinc-400">Loading products...</p>
       ) : (
         <div className="card">
-          <h2 className="text-base font-semibold mb-4 text-zinc-900">Product List</h2>
+          <h2 className="text-base font-semibold mb-4 text-zinc-900 dark:text-zinc-50">Product List</h2>
           {products.length === 0 ? (
-            <p className="text-zinc-500">No products found.</p>
+            <p className="text-zinc-500 dark:text-zinc-400">No products found.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-zinc-200">
-                    <th className="p-3 text-sm font-semibold text-zinc-700">Image</th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700">SKU</th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700">Name</th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700">Price</th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700">Available Qty</th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700">Category</th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700">Status</th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700">Actions</th>
+                  <tr className="border-b border-zinc-200 dark:border-zinc-800">
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Image</th>
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">SKU</th>
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Name</th>
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Price</th>
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Available Qty</th>
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Category</th>
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Status</th>
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {products.map((product) => (
-                    <tr key={product._id} className="border-b border-zinc-100">
+                    <tr key={product._id} className="border-b border-zinc-100 dark:border-zinc-800">
                       <td className="p-3">
                         <div className="flex gap-1">
                           {(product.images || []).slice(0, 4).map((url, i) => (
@@ -134,50 +134,50 @@ export default function ProductsPage() {
                               key={i}
                               src={url}
                               alt=""
-                              className="h-10 w-10 rounded-lg border border-zinc-200 object-cover"
+                              className="h-10 w-10 rounded-lg border border-zinc-200 dark:border-zinc-800 object-cover"
                             />
                           ))}
                           {(product.images || []).length > 4 && (
-                            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-xs text-zinc-500">
+                            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800 text-xs text-zinc-500 dark:text-zinc-400">
                               +{(product.images || []).length - 4}
                             </span>
                           )}
                           {(product.images || []).length === 0 && (
-                            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-dashed border-zinc-200 bg-zinc-50 text-xs text-zinc-400">
+                            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800 text-xs text-zinc-400">
                               —
                             </span>
                           )}
                         </div>
                       </td>
-                      <td className="p-3 text-sm text-zinc-600 font-mono">
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400 font-mono">
                         {product.sku}
                       </td>
-                      <td className="p-3 text-sm text-zinc-700">
+                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">
                         {product.name}
                       </td>
-                      <td className="p-3 text-sm text-zinc-700">
+                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">
                         ${Number(product.price || 0).toLocaleString()}
                       </td>
                       <td className="p-3 text-sm">
                         <span
                           className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                             Number(product.availableQty || 0) > 0
-                              ? "bg-emerald-100 text-emerald-700"
-                              : "bg-rose-100 text-rose-700"
+                              ? "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                              : "bg-rose-100 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300"
                           }`}
                         >
                           {Number(product.availableQty || 0)}
                         </span>
                       </td>
-                      <td className="p-3 text-sm text-zinc-600">
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
                         {categoryName(product.cid)}
                       </td>
                       <td className="p-3 text-sm">
                         <span
                           className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                             product.status === "active"
-                              ? "bg-emerald-100 text-emerald-700"
-                              : "bg-zinc-100 text-zinc-700"
+                              ? "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                              : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
                           }`}
                         >
                           {product.status}

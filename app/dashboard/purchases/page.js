@@ -14,9 +14,9 @@ function money(value) {
 }
 
 function statusClasses(status) {
-  if (status === "paid") return "bg-emerald-100 text-emerald-700";
-  if (status === "partial") return "bg-amber-100 text-amber-700";
-  return "bg-rose-100 text-rose-700";
+  if (status === "paid") return "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+  if (status === "partial") return "bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300";
+  return "bg-rose-100 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300";
 }
 
 export default function PurchasesPage() {
@@ -114,8 +114,8 @@ export default function PurchasesPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900">Purchases</h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Purchases</h1>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             Record stock purchases and track supplier bills.
           </p>
         </div>
@@ -129,52 +129,52 @@ export default function PurchasesPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="stat-card">
-          <p className="text-sm text-zinc-500">Purchase Entries</p>
-          <p className="text-2xl font-bold tracking-tight text-zinc-900">{purchases.length}</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">Purchase Entries</p>
+          <p className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">{purchases.length}</p>
         </div>
         <div className="stat-card">
-          <p className="text-sm text-zinc-500">Total Purchased</p>
-          <p className="text-2xl font-bold tracking-tight text-zinc-900">{money(totalSpent)}</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">Total Purchased</p>
+          <p className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">{money(totalSpent)}</p>
         </div>
         <div className="stat-card">
-          <p className="text-sm text-zinc-500">Outstanding Bills</p>
-          <p className="text-2xl font-bold text-rose-600">{money(outstanding)}</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">Outstanding Bills</p>
+          <p className="text-2xl font-bold text-rose-600 dark:text-rose-400">{money(outstanding)}</p>
         </div>
       </div>
 
       <div className="card">
-        <h2 className="text-base font-semibold mb-4 text-zinc-900">
+        <h2 className="text-base font-semibold mb-4 text-zinc-900 dark:text-zinc-50">
           Purchase History
         </h2>
 
         {loading ? (
-          <p className="text-zinc-500">Loading purchases...</p>
+          <p className="text-zinc-500 dark:text-zinc-400">Loading purchases...</p>
         ) : purchases.length === 0 ? (
-          <p className="text-zinc-500">No purchases recorded yet.</p>
+          <p className="text-zinc-500 dark:text-zinc-400">No purchases recorded yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-zinc-200">
-                  <th className="p-3 text-sm font-semibold text-zinc-700">
+                <tr className="border-b border-zinc-200 dark:border-zinc-800">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Invoice
                   </th>
-                  <th className="p-3 text-sm font-semibold text-zinc-700">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Supplier
                   </th>
-                  <th className="p-3 text-sm font-semibold text-zinc-700">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Purchase Date
                   </th>
-                  <th className="p-3 text-sm font-semibold text-zinc-700">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Items
                   </th>
-                  <th className="p-3 text-sm font-semibold text-zinc-700">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Total
                   </th>
-                  <th className="p-3 text-sm font-semibold text-zinc-700">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Bill
                   </th>
-                  <th className="p-3 text-sm font-semibold text-zinc-700">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Actions
                   </th>
                 </tr>
@@ -187,20 +187,20 @@ export default function PurchasesPage() {
                     : 0;
 
                   return (
-                    <tr key={purchase._id} className="border-b border-zinc-100">
-                      <td className="p-3 text-sm text-zinc-700 font-mono">
+                    <tr key={purchase._id} className="border-b border-zinc-100 dark:border-zinc-800">
+                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 font-mono">
                         {purchase.invoiceNo}
                       </td>
-                      <td className="p-3 text-sm text-zinc-700">
+                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">
                         {purchase.supplier?.name || "-"}
                       </td>
-                      <td className="p-3 text-sm text-zinc-600">
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
                         {formatDate(purchase.purchaseDate)}
                       </td>
-                      <td className="p-3 text-sm text-zinc-600">
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
                         {purchase.items?.length || 0} product(s)
                       </td>
-                      <td className="p-3 text-sm text-zinc-700">
+                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">
                         {money(purchase.totalAmount)}
                       </td>
                       <td className="p-3 text-sm">
@@ -213,7 +213,7 @@ export default function PurchasesPage() {
                             >
                               {bill.status}
                             </span>
-                            <p className="text-xs text-zinc-500">
+                            <p className="text-xs text-zinc-500 dark:text-zinc-400">
                               Balance {money(balance)}
                             </p>
                           </div>
