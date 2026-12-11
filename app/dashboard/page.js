@@ -186,8 +186,14 @@ export default function Dashboard() {
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/dashboard/purchases/add"
+              href="/dashboard/sales/add"
               className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-900 shadow-sm transition hover:bg-zinc-100"
+            >
+              Record a sale
+            </Link>
+            <Link
+              href="/dashboard/purchases/add"
+              className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
             >
               Record a purchase
             </Link>
