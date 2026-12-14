@@ -21,6 +21,19 @@ function money(value) {
   })}`;
 }
 
+function compactMoney(value) {
+  const amount = Number(value || 0);
+
+  if (Math.abs(amount) < 1000000) {
+    return money(amount);
+  }
+
+  return `$${new Intl.NumberFormat(undefined, {
+    notation: "compact",
+    maximumFractionDigits: 2,
+  }).format(amount)}`;
+}
+
 function formatDate(value) {
   if (!value) return "-";
   return new Date(value).toLocaleDateString();
@@ -159,7 +172,8 @@ export default function Dashboard() {
     },
     {
       label: "Outstanding",
-      value: money(outstanding),
+      value: compactMoney(outstanding),
+      title: money(outstanding),
       hint: `${unpaidBills} bill(s) awaiting payment`,
       icon: "bills",
       tone: "bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400",
@@ -209,13 +223,16 @@ export default function Dashboard() {
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => (
-          <div key={stat.label} className="stat-card">
-            <div className="flex items-start justify-between">
-              <div>
+          <div key={stat.label} className="stat-card min-w-0">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
                 <p className="text-xs font-medium uppercase tracking-wide text-zinc-400">
                   {stat.label}
                 </p>
-                <p className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                <p
+                  title={stat.title}
+                  className="mt-2 break-words text-2xl font-bold leading-tight tracking-tight tabular-nums text-zinc-900 dark:text-zinc-50"
+                >
                   {stat.value}
                 </p>
               </div>

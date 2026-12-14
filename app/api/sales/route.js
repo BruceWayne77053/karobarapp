@@ -87,14 +87,15 @@ export async function POST(request) {
   try {
     await dbConnection();
     const body = await request.json();
-    const { customer: customerId, saleDate, dueDate, note, items } = body;
-
-    if (!customerId) {
-      return NextResponse.json(
-        { success: false, error: "Customer is required" },
-        { status: 400 },
-      );
-    }
+    const {
+      customer: customerId,
+      saleDate,
+      dueDate,
+      note,
+      items,
+      paidAmount: requestedPaidAmount,
+      paidInFull,
+    } = body;
 
     if (!Array.isArray(items) || items.length === 0) {
       return NextResponse.json(
@@ -103,11 +104,29 @@ export async function POST(request) {
       );
     }
 
-    const customer = await Customer.findById(customerId);
-    if (!customer) {
-      return NextResponse.json(
-        { success: false, error: "Customer not found" },
-        { status: 404 },
+    let customer;
+
+    if (customerId) {
+      customer = await Customer.findById(customerId);
+      if (!customer) {
+        return NextResponse.json(
+          { success: false, error: "Customer not found" },
+          { status: 404 },
+        );
+      }
+    } else {
+      // POS default customer. Reuse the same record for every walk-in sale.
+      customer = await Customer.findOneAndUpdate(
+        { name: "Walk-in Customer" },
+        {
+          $setOnInsert: {
+            name: "Walk-in Customer",
+            phone: "0000000000",
+            initialBalance: 0,
+            status: "active",
+          },
+        },
+        { new: true, upsert: true, setDefaultsOnInsert: true },
       );
     }
 
@@ -191,6 +210,24 @@ export async function POST(request) {
       normalizedItems.reduce((sum, item) => sum + item.lineTotal, 0),
     );
 
+    const rawPaidAmount = Number(requestedPaidAmount || 0);
+
+    if (!Number.isFinite(rawPaidAmount) || rawPaidAmount < 0) {
+      return NextResponse.json(
+        { success: false, error: "Paid amount cannot be negative" },
+        { status: 400 },
+      );
+    }
+
+    // A payment can never exceed the bill. Change (cash tendered above the
+    // total) is handled by the POS client and is not stored on the bill.
+    // "paidInFull" guarantees a POS sale settles the bill even if the client
+    // and server round line totals differently by a cent.
+    const appliedPayment =
+      paidInFull === true
+        ? totalAmount
+        : round2(Math.min(rawPaidAmount, totalAmount));
+
     const parsedSaleDate = saleDate ? new Date(saleDate) : new Date();
 
     if (Number.isNaN(parsedSaleDate.getTime())) {
@@ -240,10 +277,24 @@ export async function POST(request) {
         customerName: customer.name,
         customerPhone: customer.phone,
         amount: totalAmount,
-        paidAmount: 0,
+        paidAmount: appliedPayment,
         dueDate: parsedDueDate,
-        status: "unpaid",
-        payments: [],
+        status:
+          appliedPayment > 0 && appliedPayment >= totalAmount
+            ? "paid"
+            : appliedPayment > 0
+              ? "partial"
+              : "unpaid",
+        payments:
+          appliedPayment > 0
+            ? [
+                {
+                  amount: appliedPayment,
+                  paidOn: parsedSaleDate,
+                  note: "Paid at POS",
+                },
+              ]
+            : [],
       });
 
       await Product.bulkWrite(
