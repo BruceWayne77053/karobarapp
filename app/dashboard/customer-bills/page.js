@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Swal from "sweetalert2";
+import { ActionGroup, ActionLink } from "../../components/TableActions";
 
 function money(value) {
   return `$${Number(value || 0).toLocaleString(undefined, {
@@ -185,7 +186,7 @@ export default function CustomerBillsPage() {
               Showing {filteredBills.length} of {bills.length} invoice(s)
             </p>
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full min-w-[760px] text-left border-collapse">
                 <thead>
                   <tr className="border-b border-zinc-200 dark:border-zinc-800">
                     <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
@@ -212,8 +213,8 @@ export default function CustomerBillsPage() {
                     <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                       Status
                     </th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
-                      Action
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right w-px whitespace-nowrap">
+                      Actions
                     </th>
                   </tr>
                 </thead>
@@ -224,7 +225,7 @@ export default function CustomerBillsPage() {
 
                     return (
                       <tr key={bill._id} className="border-b border-zinc-100 dark:border-zinc-800">
-                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 font-mono">
+                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 font-mono whitespace-nowrap">
                           {bill.billNumber}
                         </td>
                         <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">
@@ -233,22 +234,22 @@ export default function CustomerBillsPage() {
                             {bill.customer?.phone || bill.customerPhone || "-"}
                           </p>
                         </td>
-                        <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
+                        <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400 whitespace-nowrap">
                           {formatDate(bill.createdAt)}
                         </td>
-                        <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
+                        <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400 whitespace-nowrap">
                           {formatDate(bill.dueDate)}
                         </td>
-                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 text-right">
+                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 text-right whitespace-nowrap tabular-nums">
                           {money(bill.amount)}
                         </td>
-                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 text-right">
+                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 text-right whitespace-nowrap tabular-nums">
                           {money(bill.paidAmount)}
                         </td>
-                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 text-right">
+                        <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 text-right whitespace-nowrap tabular-nums">
                           {money(balance)}
                         </td>
-                        <td className="p-3 text-sm">
+                        <td className="p-3 text-sm whitespace-nowrap">
                           <span
                             className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase ${statusClasses(
                               bill.status,
@@ -257,13 +258,15 @@ export default function CustomerBillsPage() {
                             {bill.status}
                           </span>
                         </td>
-                        <td className="p-3">
-                          <Link
-                            href={`/dashboard/sales/${bill.sale?._id || bill.sale}/bill`}
-                            className="btn-info btn-sm"
-                          >
-                            View
-                          </Link>
+                        <td className="p-3 text-right whitespace-nowrap">
+                          <ActionGroup>
+                            <ActionLink
+                              href={`/dashboard/sales/${bill.sale?._id || bill.sale}/bill`}
+                              icon="view"
+                              label="View invoice"
+                              tone="info"
+                            />
+                          </ActionGroup>
                         </td>
                       </tr>
                     );

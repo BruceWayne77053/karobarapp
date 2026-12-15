@@ -272,7 +272,7 @@ export default function Dashboard() {
             </p>
           ) : (
             <div className="overflow-x-auto">
-              <table>
+              <table className="min-w-[520px]">
                 <thead>
                   <tr>
                     <th className="p-3 text-left">Invoice</th>
@@ -285,7 +285,7 @@ export default function Dashboard() {
                 <tbody>
                   {recentPurchases.map((purchase) => (
                     <tr key={purchase._id} className="border-b border-zinc-100 dark:border-zinc-800">
-                      <td className="p-3 text-sm font-medium text-zinc-800 dark:text-zinc-100">
+                      <td className="p-3 text-sm font-medium text-zinc-800 dark:text-zinc-100 whitespace-nowrap">
                         <Link
                           href={`/dashboard/purchases/${purchase._id}/bill`}
                           className="font-mono text-xs hover:underline"
@@ -296,10 +296,10 @@ export default function Dashboard() {
                       <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
                         {purchase.supplier?.name || "-"}
                       </td>
-                      <td className="p-3 text-xs text-zinc-500 dark:text-zinc-400">
+                      <td className="p-3 text-xs text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
                         {formatDate(purchase.purchaseDate)}
                       </td>
-                      <td className="p-3 text-right text-sm text-zinc-700 dark:text-zinc-300">
+                      <td className="p-3 text-right text-sm text-zinc-700 dark:text-zinc-300 whitespace-nowrap tabular-nums">
                         {money(purchase.totalAmount)}
                       </td>
                       <td className="p-3">

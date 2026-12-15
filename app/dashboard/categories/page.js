@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
+import {
+  ActionButton,
+  ActionGroup,
+} from "../../components/TableActions";
 
 export default function CategoriesPage() {
   const [categories, setCategories] = useState([]);
@@ -206,94 +210,100 @@ export default function CategoriesPage() {
         {categories.length === 0 ? (
           <p className="text-zinc-500 dark:text-zinc-400">No categories found.</p>
         ) : (
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-zinc-200 dark:border-zinc-800">
-                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">ID</th>
-                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Name</th>
-                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Status</th>
-                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {categories.map((cat) => {
-                const isEditing = editingId === cat.id;
-                if (isEditing) {
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left border-collapse">
+              <thead>
+                <tr className="border-b border-zinc-200 dark:border-zinc-800">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">ID</th>
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Name</th>
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Status</th>
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right w-px whitespace-nowrap">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {categories.map((cat) => {
+                  const isEditing = editingId === cat.id;
+                  if (isEditing) {
+                    return (
+                      <tr key={cat.id} className="border-b border-zinc-100 dark:border-zinc-800">
+                        <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">{cat.id}</td>
+                        <td className="p-3">
+                          <input
+                            type="text"
+                            className="input-modern input-sm"
+                            value={editName}
+                            onChange={(e) => setEditName(e.target.value)}
+                          />
+                        </td>
+                        <td className="p-3">
+                          <select
+                            className="input-modern input-sm"
+                            value={editStatus}
+                            onChange={(e) => setEditStatus(e.target.value)}
+                          >
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                          </select>
+                        </td>
+                        <td className="p-3 text-right whitespace-nowrap">
+                          <ActionGroup>
+                            <ActionButton
+                              onClick={handleUpdate}
+                              icon="save"
+                              label="Save changes"
+                              tone="success"
+                              loading={Boolean(editLoading[cat.id])}
+                            />
+                            <ActionButton
+                              onClick={cancelEdit}
+                              icon="cancel"
+                              label="Cancel editing"
+                              tone="neutral"
+                            />
+                          </ActionGroup>
+                        </td>
+                      </tr>
+                    );
+                  }
+
                   return (
                     <tr key={cat.id} className="border-b border-zinc-100 dark:border-zinc-800">
                       <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">{cat.id}</td>
-                      <td className="p-3">
-                        <input
-                          type="text"
-                          className="input-modern input-sm"
-                          value={editName}
-                          onChange={(e) => setEditName(e.target.value)}
-                        />
+                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">{cat.name}</td>
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
+                        <span
+                          className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                            cat.status === "active"
+                              ? "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                              : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                          }`}
+                        >
+                          {cat.status}
+                        </span>
                       </td>
-                      <td className="p-3">
-                        <select
-                          className="input-modern input-sm"
-                          value={editStatus}
-                          onChange={(e) => setEditStatus(e.target.value)}
-                        >
-                          <option value="active">Active</option>
-                          <option value="inactive">Inactive</option>
-                        </select>
-                      </td>
-                      <td className="p-3 space-y-1">
-                        <button
-                          onClick={handleUpdate}
-                          disabled={editLoading[cat.id]}
-                          className="btn-success btn-sm w-full"
-                        >
-                          {editLoading[cat.id] ? "Saving..." : "Save"}
-                        </button>
-                        <button
-                          onClick={cancelEdit}
-                          className="btn-neutral btn-sm w-full"
-                        >
-                          Cancel
-                        </button>
+                      <td className="p-3 text-right whitespace-nowrap">
+                        <ActionGroup>
+                          <ActionButton
+                            onClick={() => startEdit(cat)}
+                            icon="edit"
+                            label="Edit category"
+                            tone="info"
+                          />
+                          <ActionButton
+                            onClick={() => handleDelete(cat.id)}
+                            icon="delete"
+                            label="Deactivate category"
+                            tone="danger"
+                            loading={Boolean(editLoading[cat.id])}
+                          />
+                        </ActionGroup>
                       </td>
                     </tr>
                   );
-                }
-
-                return (
-                  <tr key={cat.id} className="border-b border-zinc-100 dark:border-zinc-800">
-                    <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">{cat.id}</td>
-                    <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">{cat.name}</td>
-                    <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
-                      <span
-                        className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                          cat.status === "active"
-                            ? "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                            : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
-                        }`}
-                      >
-                        {cat.status}
-                      </span>
-                    </td>
-                    <td className="p-3 space-y-1">
-                      <button
-                        onClick={() => startEdit(cat)}
-                        className="btn-info btn-sm w-full"
-                      >
-                        Edit
-                      </button>
-                      <button
-                        onClick={() => handleDelete(cat.id)}
-                        disabled={editLoading[cat.id]}
-                        className="btn-danger btn-sm w-full"
-                      >
-                        {editLoading[cat.id] ? "Deleting..." : "Delete"}
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

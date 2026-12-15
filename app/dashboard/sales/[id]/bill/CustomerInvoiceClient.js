@@ -317,7 +317,7 @@ export default function CustomerInvoiceClient({ id }) {
                   <th className="py-2 px-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Date
                   </th>
-                  <th className="py-2 px-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+                  <th className="py-2 px-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right">
                     Amount
                   </th>
                   <th className="py-2 px-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
@@ -331,7 +331,7 @@ export default function CustomerInvoiceClient({ id }) {
                     <td className="py-2 px-3 text-sm text-zinc-600 dark:text-zinc-400">
                       {formatDate(paymentItem.paidOn)}
                     </td>
-                    <td className="py-2 px-3 text-sm text-zinc-700 dark:text-zinc-300">
+                    <td className="py-2 px-3 text-sm text-zinc-700 dark:text-zinc-300 text-right whitespace-nowrap tabular-nums">
                       {money(paymentItem.amount)}
                     </td>
                     <td className="py-2 px-3 text-sm text-zinc-600 dark:text-zinc-400">

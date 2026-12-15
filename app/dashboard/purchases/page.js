@@ -3,6 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Swal from "sweetalert2";
+import {
+  ActionButton,
+  ActionGroup,
+  ActionLink,
+} from "../../components/TableActions";
 
 function formatDate(value) {
   if (!value) return "-";
@@ -153,7 +158,7 @@ export default function PurchasesPage() {
           <p className="text-zinc-500 dark:text-zinc-400">No purchases recorded yet.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[720px] text-left border-collapse">
               <thead>
                 <tr className="border-b border-zinc-200 dark:border-zinc-800">
                   <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
@@ -168,13 +173,13 @@ export default function PurchasesPage() {
                   <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Items
                   </th>
-                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right">
                     Total
                   </th>
                   <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Bill
                   </th>
-                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right w-px whitespace-nowrap">
                     Actions
                   </th>
                 </tr>
@@ -188,22 +193,22 @@ export default function PurchasesPage() {
 
                   return (
                     <tr key={purchase._id} className="border-b border-zinc-100 dark:border-zinc-800">
-                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 font-mono">
+                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 font-mono whitespace-nowrap">
                         {purchase.invoiceNo}
                       </td>
                       <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">
                         {purchase.supplier?.name || "-"}
                       </td>
-                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400 whitespace-nowrap">
                         {formatDate(purchase.purchaseDate)}
                       </td>
-                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400 whitespace-nowrap">
                         {purchase.items?.length || 0} product(s)
                       </td>
-                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">
+                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 text-right whitespace-nowrap tabular-nums">
                         {money(purchase.totalAmount)}
                       </td>
-                      <td className="p-3 text-sm">
+                      <td className="p-3 text-sm whitespace-nowrap">
                         {bill ? (
                           <div className="space-y-1">
                             <span
@@ -223,20 +228,23 @@ export default function PurchasesPage() {
                           </span>
                         )}
                       </td>
-                      <td className="p-3 space-y-1">
-                        <Link
-                          href={`/dashboard/purchases/${purchase._id}/bill`}
-                          className="btn-info btn-sm w-full"
-                        >
-                          View Bill
-                        </Link>
-                        <button
-                          onClick={() => handleDelete(purchase._id)}
-                          disabled={rowLoading[purchase._id]}
-                          className="btn-danger btn-sm w-full"
-                        >
-                          {rowLoading[purchase._id] ? "Deleting..." : "Delete"}
-                        </button>
+                      <td className="p-3 text-right whitespace-nowrap">
+                        <ActionGroup>
+                          <ActionLink
+                            href={`/dashboard/purchases/${purchase._id}/bill`}
+                            icon="view"
+                            label="View bill"
+                            tone="info"
+                          />
+                          <ActionButton
+                            onClick={() => handleDelete(purchase._id)}
+                            icon="delete"
+                            label="Delete purchase"
+                            tone="danger"
+                            disabled={Boolean(rowLoading[purchase._id])}
+                            loading={Boolean(rowLoading[purchase._id])}
+                          />
+                        </ActionGroup>
                       </td>
                     </tr>
                   );

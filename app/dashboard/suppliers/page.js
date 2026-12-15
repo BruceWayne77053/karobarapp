@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
+import {
+  ActionButton,
+  ActionGroup,
+} from "../../components/TableActions";
 
 export default function SuppliersPage() {
   const [suppliers, setSuppliers] = useState([]);
@@ -216,116 +220,122 @@ export default function SuppliersPage() {
         {suppliers.length === 0 ? (
           <p className="text-zinc-500 dark:text-zinc-400">No suppliers found.</p>
         ) : (
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-zinc-200 dark:border-zinc-800">
-                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Name</th>
-                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Phone</th>
-                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
-                  Initial Balance
-                </th>
-                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Status</th>
-                <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {suppliers.map((supplier) => {
-                const isEditing = editingId === supplier._id;
-                if (isEditing) {
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left border-collapse">
+              <thead>
+                <tr className="border-b border-zinc-200 dark:border-zinc-800">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Name</th>
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Phone</th>
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right">
+                    Initial Balance
+                  </th>
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Status</th>
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right w-px whitespace-nowrap">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {suppliers.map((supplier) => {
+                  const isEditing = editingId === supplier._id;
+                  if (isEditing) {
+                    return (
+                      <tr key={supplier._id} className="border-b border-zinc-100 dark:border-zinc-800">
+                        <td className="p-3">
+                          <input
+                            type="text"
+                            className="input-modern input-sm"
+                            value={editName}
+                            onChange={(e) => setEditName(e.target.value)}
+                          />
+                        </td>
+                        <td className="p-3">
+                          <input
+                            type="text"
+                            className="input-modern input-sm"
+                            value={editPhone}
+                            onChange={(e) => setEditPhone(e.target.value)}
+                          />
+                        </td>
+                        <td className="p-3">
+                          <input
+                            type="number"
+                            step="0.01"
+                            className="input-modern input-sm text-right tabular-nums"
+                            value={editBalance}
+                            onChange={(e) => setEditBalance(e.target.value)}
+                          />
+                        </td>
+                        <td className="p-3">
+                          <select
+                            className="input-modern input-sm"
+                            value={editStatus}
+                            onChange={(e) => setEditStatus(e.target.value)}
+                          >
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                          </select>
+                        </td>
+                        <td className="p-3 text-right whitespace-nowrap">
+                          <ActionGroup>
+                            <ActionButton
+                              onClick={handleUpdate}
+                              icon="save"
+                              label="Save changes"
+                              tone="success"
+                              loading={Boolean(editLoading[supplier._id])}
+                            />
+                            <ActionButton
+                              onClick={cancelEdit}
+                              icon="cancel"
+                              label="Cancel editing"
+                              tone="neutral"
+                            />
+                          </ActionGroup>
+                        </td>
+                      </tr>
+                    );
+                  }
+
                   return (
                     <tr key={supplier._id} className="border-b border-zinc-100 dark:border-zinc-800">
-                      <td className="p-3">
-                        <input
-                          type="text"
-                          className="input-modern input-sm"
-                          value={editName}
-                          onChange={(e) => setEditName(e.target.value)}
-                        />
+                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">{supplier.name}</td>
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">{supplier.phone}</td>
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400 text-right whitespace-nowrap tabular-nums">
+                        {Number(supplier.initialBalance || 0).toLocaleString()}
                       </td>
-                      <td className="p-3">
-                        <input
-                          type="text"
-                          className="input-modern input-sm"
-                          value={editPhone}
-                          onChange={(e) => setEditPhone(e.target.value)}
-                        />
-                      </td>
-                      <td className="p-3">
-                        <input
-                          type="number"
-                          step="0.01"
-                          className="input-modern input-sm"
-                          value={editBalance}
-                          onChange={(e) => setEditBalance(e.target.value)}
-                        />
-                      </td>
-                      <td className="p-3">
-                        <select
-                          className="input-modern input-sm"
-                          value={editStatus}
-                          onChange={(e) => setEditStatus(e.target.value)}
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
+                        <span
+                          className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                            supplier.status === "active"
+                              ? "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                              : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                          }`}
                         >
-                          <option value="active">Active</option>
-                          <option value="inactive">Inactive</option>
-                        </select>
+                          {supplier.status}
+                        </span>
                       </td>
-                      <td className="p-3 space-y-1">
-                        <button
-                          onClick={handleUpdate}
-                          disabled={editLoading[supplier._id]}
-                          className="btn-success btn-sm w-full"
-                        >
-                          {editLoading[supplier._id] ? "Saving..." : "Save"}
-                        </button>
-                        <button
-                          onClick={cancelEdit}
-                          className="btn-neutral btn-sm w-full"
-                        >
-                          Cancel
-                        </button>
+                      <td className="p-3 text-right whitespace-nowrap">
+                        <ActionGroup>
+                          <ActionButton
+                            onClick={() => startEdit(supplier)}
+                            icon="edit"
+                            label="Edit supplier"
+                            tone="info"
+                          />
+                          <ActionButton
+                            onClick={() => handleDelete(supplier._id)}
+                            icon="delete"
+                            label="Deactivate supplier"
+                            tone="danger"
+                            loading={Boolean(editLoading[supplier._id])}
+                          />
+                        </ActionGroup>
                       </td>
                     </tr>
                   );
-                }
-
-                return (
-                  <tr key={supplier._id} className="border-b border-zinc-100 dark:border-zinc-800">
-                    <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">{supplier.name}</td>
-                    <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">{supplier.phone}</td>
-                    <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
-                      {Number(supplier.initialBalance || 0).toLocaleString()}
-                    </td>
-                    <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
-                      <span
-                        className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                          supplier.status === "active"
-                            ? "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                            : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
-                        }`}
-                      >
-                        {supplier.status}
-                      </span>
-                    </td>
-                    <td className="p-3 space-y-1">
-                      <button
-                        onClick={() => startEdit(supplier)}
-                        className="btn-info btn-sm w-full"
-                      >
-                        Edit
-                      </button>
-                      <button
-                        onClick={() => handleDelete(supplier._id)}
-                        disabled={editLoading[supplier._id]}
-                        className="btn-danger btn-sm w-full"
-                      >
-                        {editLoading[supplier._id] ? "Deleting..." : "Delete"}
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

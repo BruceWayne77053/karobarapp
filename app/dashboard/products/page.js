@@ -3,6 +3,11 @@
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Link from "next/link";
+import {
+  ActionButton,
+  ActionGroup,
+  ActionLink,
+} from "../../components/TableActions";
 
 export default function ProductsPage() {
   const [products, setProducts] = useState([]);
@@ -111,17 +116,17 @@ export default function ProductsPage() {
             <p className="text-zinc-500 dark:text-zinc-400">No products found.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full min-w-[840px] text-left border-collapse">
                 <thead>
                   <tr className="border-b border-zinc-200 dark:border-zinc-800">
                     <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Image</th>
                     <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">SKU</th>
                     <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Name</th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Price</th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Available Qty</th>
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right">Price</th>
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right">Available Qty</th>
                     <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Category</th>
                     <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Status</th>
-                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Actions</th>
+                    <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right w-px whitespace-nowrap">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -155,10 +160,10 @@ export default function ProductsPage() {
                       <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">
                         {product.name}
                       </td>
-                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">
+                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 text-right whitespace-nowrap tabular-nums">
                         ${Number(product.price || 0).toLocaleString()}
                       </td>
-                      <td className="p-3 text-sm">
+                      <td className="p-3 text-sm text-right whitespace-nowrap">
                         <span
                           className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                             Number(product.availableQty || 0) > 0
@@ -183,20 +188,23 @@ export default function ProductsPage() {
                           {product.status}
                         </span>
                       </td>
-                      <td className="p-3 space-y-1">
-                        <Link
-                          href={`/dashboard/products/${product._id}/edit`}
-                          className="btn-info btn-sm w-full"
-                        >
-                          Edit
-                        </Link>
-                        <button
-                          onClick={() => handleDelete(product._id)}
-                          disabled={rowLoading[product._id]}
-                          className="btn-danger btn-sm w-full"
-                        >
-                          {rowLoading[product._id] ? "Deleting..." : "Delete"}
-                        </button>
+                      <td className="p-3 text-right whitespace-nowrap">
+                        <ActionGroup>
+                          <ActionLink
+                            href={`/dashboard/products/${product._id}/edit`}
+                            icon="edit"
+                            label="Edit product"
+                            tone="info"
+                          />
+                          <ActionButton
+                            onClick={() => handleDelete(product._id)}
+                            icon="delete"
+                            label="Delete product"
+                            tone="danger"
+                            disabled={Boolean(rowLoading[product._id])}
+                            loading={Boolean(rowLoading[product._id])}
+                          />
+                        </ActionGroup>
                       </td>
                     </tr>
                   ))}

@@ -3,6 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Swal from "sweetalert2";
+import {
+  ActionButton,
+  ActionGroup,
+  ActionLink,
+} from "../../components/TableActions";
 
 function formatDate(value) {
   if (!value) return "-";
@@ -150,7 +155,7 @@ export default function SalesPage() {
           <p className="text-zinc-500 dark:text-zinc-400">No sales recorded yet.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[720px] text-left border-collapse">
               <thead>
                 <tr className="border-b border-zinc-200 dark:border-zinc-800">
                   <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
@@ -165,13 +170,13 @@ export default function SalesPage() {
                   <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                     Items
                   </th>
-                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right">
                     Total
                   </th>
                   <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
-                    Invoice
+                    Bill
                   </th>
-                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+                  <th className="p-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 text-right w-px whitespace-nowrap">
                     Actions
                   </th>
                 </tr>
@@ -185,22 +190,22 @@ export default function SalesPage() {
 
                   return (
                     <tr key={sale._id} className="border-b border-zinc-100 dark:border-zinc-800">
-                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 font-mono">
+                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 font-mono whitespace-nowrap">
                         {sale.invoiceNo}
                       </td>
                       <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">
                         {sale.customer?.name || "-"}
                       </td>
-                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400 whitespace-nowrap">
                         {formatDate(sale.saleDate)}
                       </td>
-                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400">
+                      <td className="p-3 text-sm text-zinc-600 dark:text-zinc-400 whitespace-nowrap">
                         {sale.items?.length || 0} product(s)
                       </td>
-                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300">
+                      <td className="p-3 text-sm text-zinc-700 dark:text-zinc-300 text-right whitespace-nowrap tabular-nums">
                         {money(sale.totalAmount)}
                       </td>
-                      <td className="p-3 text-sm">
+                      <td className="p-3 text-sm whitespace-nowrap">
                         {bill ? (
                           <div className="space-y-1">
                             <span
@@ -218,20 +223,23 @@ export default function SalesPage() {
                           <span className="text-xs text-zinc-400">No invoice</span>
                         )}
                       </td>
-                      <td className="p-3 space-y-1">
-                        <Link
-                          href={`/dashboard/sales/${sale._id}/bill`}
-                          className="btn-info btn-sm w-full"
-                        >
-                          View Invoice
-                        </Link>
-                        <button
-                          onClick={() => handleDelete(sale._id)}
-                          disabled={rowLoading[sale._id]}
-                          className="btn-danger btn-sm w-full"
-                        >
-                          {rowLoading[sale._id] ? "Deleting..." : "Delete"}
-                        </button>
+                      <td className="p-3 text-right whitespace-nowrap">
+                        <ActionGroup>
+                          <ActionLink
+                            href={`/dashboard/sales/${sale._id}/bill`}
+                            icon="view"
+                            label="View invoice"
+                            tone="info"
+                          />
+                          <ActionButton
+                            onClick={() => handleDelete(sale._id)}
+                            icon="delete"
+                            label="Delete sale"
+                            tone="danger"
+                            disabled={Boolean(rowLoading[sale._id])}
+                            loading={Boolean(rowLoading[sale._id])}
+                          />
+                        </ActionGroup>
                       </td>
                     </tr>
                   );
