@@ -17,7 +17,13 @@ function getOrigin(request) {
 }
 
 export async function POST(request) {
-  const response = NextResponse.redirect(new URL("/login", getOrigin(request)));
+  // 303 = "see other": the browser must follow up with a GET on the target.
+  // Using 307 here would replay the POST against /login, which only accepts
+  // GET and therefore answers 405 Method Not Allowed.
+  const response = NextResponse.redirect(
+    new URL("/login", getOrigin(request)),
+    303
+  );
 
   response.cookies.set("auth_token", "", {
     httpOnly: true,
