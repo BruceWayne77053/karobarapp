@@ -7,7 +7,9 @@ export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
-    router.push("/login");
+    // Land on the login screen instead of a public home page.
+    // Relative navigation keeps the host (Vercel domain or localhost).
+    router.replace("/login");
   }, [router]);
 
   return (

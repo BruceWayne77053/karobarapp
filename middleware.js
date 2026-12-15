@@ -9,12 +9,12 @@ export async function middleware(request) {
 
   // 1. Authentication Check: Must be logged in to view /dashboard or /admin
   if (!user && (pathname.startsWith("/dashboard"))) {
-    return NextResponse.redirect(new URL("/", request.url));
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
   // 2. Authorization Check: Only 'admin' role can access /admin
   if (pathname.startsWith("/dashboard") && user?.role !== "admin") {
-    return NextResponse.redirect(new URL("/", request.url));
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
   return NextResponse.next();

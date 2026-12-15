@@ -399,7 +399,8 @@ export default function PosClient() {
     try {
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
-      router.push("/");
+      router.replace("/login");
+      router.refresh();
     }
   }
 

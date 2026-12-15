@@ -3,6 +3,12 @@ import { NextResponse } from "next/server";
 
 export async function POST() {
   const response = NextResponse.json({ success: true, message: "Logged out" });
-  response.cookies.set("auth_token", "", { maxAge: 0, path: "/" });
+  response.cookies.set("auth_token", "", {
+    httpOnly: true,
+    path: "/",
+    maxAge: 0,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+  });
   return response;
 }
